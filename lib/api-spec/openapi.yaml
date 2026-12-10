@@ -1,0 +1,1020 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Session login
+  - name: janazahs
+    description: Janazah notices
+  - name: care
+    description: Care plans, slots and commitments
+  - name: ledger
+    description: Distribution ledger and registrations
+  - name: partners
+    description: Partner API proxies
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /auth/me:
+    get:
+      operationId: getCurrentSession
+      tags: [auth]
+      summary: Current session (user is null when signed out)
+      responses:
+        "200":
+          description: Session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Sign in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/signup:
+    post:
+      operationId: signup
+      tags: [auth]
+      summary: Create a member account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupInput"
+      responses:
+        "201":
+          description: Session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "409":
+          description: Email already registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Sign out
+      responses:
+        "200":
+          description: Session (user null)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+
+  /janazahs:
+    get:
+      operationId: listJanazahs
+      tags: [janazahs]
+      summary: List Janazah notices sorted by soonest prayer time
+      parameters:
+        - name: window
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [active, past_24h, all]
+          description: Defaults to active
+      responses:
+        "200":
+          description: Janazah notices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Janazah"
+    post:
+      operationId: createJanazah
+      tags: [janazahs]
+      summary: Post a Janazah notice (signed in). Zone Reps may attach a Sole-Breadwinner Care Plan.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JanazahInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Janazah"
+        "401":
+          description: Sign in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Only Zone Reps can attach a care plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /janazahs/summary:
+    get:
+      operationId: getJanazahSummary
+      tags: [janazahs]
+      summary: Radar totals
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JanazahSummary"
+  /janazahs/{id}:
+    get:
+      operationId: getJanazah
+      tags: [janazahs]
+      summary: Public Janazah card
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Janazah
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Janazah"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /janazahs/{id}/rsvp:
+    post:
+      operationId: toggleJanazahRsvp
+      tags: [janazahs]
+      summary: Toggle anonymous attendance for this browser (no login, no body; the server tracks the device with a cookie)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: RSVP state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RsvpResult"
+  /janazahs/{id}/confirm:
+    post:
+      operationId: confirmJanazah
+      tags: [janazahs]
+      summary: Confirm a notice (signed in, not the creator). Two confirmations mark it confirmed.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated Janazah
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Janazah"
+        "401":
+          description: Sign in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Creator cannot confirm own notice, or already confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /janazahs/{id}/verify:
+    post:
+      operationId: verifyJanazahAsMosque
+      tags: [janazahs]
+      summary: Mosque-verify a notice (Zone Rep only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated Janazah
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Janazah"
+        "403":
+          description: Zone Rep only
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /care-plans:
+    get:
+      operationId: listCarePlans
+      tags: [care]
+      summary: List care plans with their claimable slots
+      parameters:
+        - name: kind
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/CarePlanKind"
+      responses:
+        "200":
+          description: Care plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CarePlan"
+    post:
+      operationId: createCarePlan
+      tags: [care]
+      summary: Create a care plan or zone fund (Zone Rep only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CarePlanInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CarePlan"
+        "403":
+          description: Zone Rep only
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /care-plans/summary:
+    get:
+      operationId: getCareSummary
+      tags: [care]
+      summary: Care totals across all plans
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CareSummary"
+  /care-plans/{id}:
+    get:
+      operationId: getCarePlan
+      tags: [care]
+      summary: One care plan with slots
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Care plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CarePlan"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /care-plans/{id}/commitments:
+    post:
+      operationId: createCareCommitment
+      tags: [care]
+      summary: Claim slots or pledge an amount on a plan (signed in)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommitmentInput"
+      responses:
+        "201":
+          description: Commitment logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommitmentReceipt"
+        "401":
+          description: Sign in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Not enough open slots, or amount mismatch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /commitments/feed:
+    get:
+      operationId: listPublicCommitmentFeed
+      tags: [care]
+      summary: Donor-private public feed of recent commitments (city and amount only)
+      parameters:
+        - name: planId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PublicCommitment"
+  /commitments/mine:
+    get:
+      operationId: listMyCommitments
+      tags: [care]
+      summary: The signed-in donor's own commitments
+      responses:
+        "200":
+          description: My commitments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MyCommitment"
+        "401":
+          description: Sign in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /campaigns:
+    get:
+      operationId: listCampaigns
+      tags: [partners]
+      summary: LaunchGood campaigns (live when configured, otherwise labeled fallback)
+      parameters:
+        - name: zakatVerified
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Campaigns
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignsResponse"
+  /quran/fatihah:
+    get:
+      operationId: getFatihah
+      tags: [partners]
+      summary: Surah Al-Fatihah for the Janazah guide (Quran Foundation, with verified fallback)
+      responses:
+        "200":
+          description: Surah Al-Fatihah
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FatihahResponse"
+
+  /distribution-logs:
+    get:
+      operationId: listDistributionLogs
+      tags: [ledger]
+      summary: Chronological proof-of-distribution log
+      parameters:
+        - name: zoneName
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: planId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DistributionLog"
+    post:
+      operationId: createDistributionLog
+      tags: [ledger]
+      summary: Log a verified delivery (Zone Rep only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DistributionLogInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DistributionLog"
+        "403":
+          description: Zone Rep only
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ledger/summary:
+    get:
+      operationId: getLedgerSummary
+      tags: [ledger]
+      summary: Ledger totals and per-zone goal, commitments and deliveries
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LedgerSummary"
+  /masjid-registrations:
+    get:
+      operationId: listMasjidRegistrations
+      tags: [ledger]
+      summary: Submitted masjid and trust registrations (Zone Rep only)
+      responses:
+        "200":
+          description: Registrations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MasjidRegistration"
+        "403":
+          description: Zone Rep only
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createMasjidRegistration
+      tags: [ledger]
+      summary: Register a masjid or zone trust (public, no login)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MasjidRegistrationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MasjidRegistration"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    UserRole:
+      type: string
+      enum: [member, zone_rep]
+    SessionUser:
+      type: object
+      required: [id, email, role, displayLabel, zoneName]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        role: { $ref: "#/components/schemas/UserRole" }
+        displayLabel: { type: string }
+        zoneName: { type: ["string", "null"] }
+    AuthSession:
+      type: object
+      required: [user]
+      properties:
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/SessionUser"
+            - type: "null"
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string }
+        password: { type: string }
+    SignupInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string }
+        password: { type: string, minLength: 8 }
+        displayLabel: { type: string, maxLength: 80 }
+
+    SalahAnchor:
+      type: string
+      enum: [after_fajr, after_dhuhr, after_asr, after_maghrib, after_isha, fixed_time]
+    JanazahStatus:
+      type: string
+      enum: [reported, confirmed, mosque_verified]
+    JanazahWindow:
+      type: string
+      enum: [active, past_24h, archived]
+    Janazah:
+      type: object
+      required:
+        - id
+        - deceasedName
+        - mosqueName
+        - locality
+        - lat
+        - lng
+        - salahAnchor
+        - prayerTimeIso
+        - posterUrl
+        - status
+        - confirmationsCount
+        - verifiedByLabel
+        - attendingCount
+        - linkedCarePlanId
+        - linkedCarePlanCode
+        - isDemoPinned
+        - window
+        - createdAtIso
+        - viewerIsAttending
+        - viewerHasConfirmed
+        - viewerIsCreator
+      properties:
+        id: { type: string }
+        deceasedName: { type: string }
+        mosqueName: { type: string }
+        locality: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+        salahAnchor: { $ref: "#/components/schemas/SalahAnchor" }
+        prayerTimeIso: { type: string }
+        posterUrl: { type: ["string", "null"] }
+        status: { $ref: "#/components/schemas/JanazahStatus" }
+        confirmationsCount: { type: integer }
+        verifiedByLabel: { type: ["string", "null"] }
+        attendingCount:
+          type: integer
+          description: Tracks toward the 40 then 100 Sunnah quorum
+        linkedCarePlanId: { type: ["string", "null"] }
+        linkedCarePlanCode:
+          type: ["string", "null"]
+          description: Anonymous code of the linked care plan, e.g. "#CBE-06"
+        isDemoPinned:
+          type: boolean
+          description: Demo notices stay active and should show a "Demo Notice" badge
+        window: { $ref: "#/components/schemas/JanazahWindow" }
+        createdAtIso: { type: string }
+        viewerIsAttending: { type: boolean }
+        viewerHasConfirmed: { type: boolean }
+        viewerIsCreator:
+          type: boolean
+          description: When true, the Confirm action must be disabled
+    JanazahCarePlanInput:
+      type: object
+      description: Zone Rep only. Creates a linked Sole-Breadwinner Care Plan with standard monthly slots.
+      required: [householdSummary]
+      properties:
+        householdSummary:
+          type: string
+          minLength: 5
+          maxLength: 160
+          description: Non-identifying only, e.g. "Sole breadwinner passed, 3 school-age children". Never names, phones or addresses.
+    JanazahInput:
+      type: object
+      required: [deceasedName, mosqueName, locality, lat, lng, salahAnchor, prayerTimeIso]
+      properties:
+        deceasedName: { type: string, minLength: 2, maxLength: 120 }
+        mosqueName: { type: string, minLength: 2, maxLength: 120 }
+        locality: { type: string, minLength: 2, maxLength: 120 }
+        lat: { type: number, minimum: -90, maximum: 90 }
+        lng: { type: number, minimum: -180, maximum: 180 }
+        salahAnchor: { $ref: "#/components/schemas/SalahAnchor" }
+        prayerTimeIso: { type: string }
+        carePlan:
+          $ref: "#/components/schemas/JanazahCarePlanInput"
+    JanazahSummary:
+      type: object
+      required: [activeCount, attendingTotal, verifiedCount, pastDayCount]
+      properties:
+        activeCount: { type: integer }
+        attendingTotal: { type: integer }
+        verifiedCount: { type: integer }
+        pastDayCount: { type: integer }
+    RsvpResult:
+      type: object
+      required: [attending, attendingCount]
+      properties:
+        attending: { type: boolean }
+        attendingCount: { type: integer }
+
+    CarePlanKind:
+      type: string
+      enum: [sole_breadwinner, collective_zone_fund, zakat_ul_fitr]
+    CarePlanStatus:
+      type: string
+      enum: [open, partially_covered, fully_covered]
+    CareSlotCategory:
+      type: string
+      enum: [grocery_kit, school_fees, rent_utilities, micro_pool, fitr_ration]
+    CareCadence:
+      type: string
+      enum: [monthly, one_time]
+    CareSlot:
+      type: object
+      required: [id, planId, category, title, unitAmountInr, slotsTotal, slotsClaimed, slotsRemaining, cadence]
+      properties:
+        id: { type: string }
+        planId: { type: string }
+        category: { $ref: "#/components/schemas/CareSlotCategory" }
+        title: { type: string }
+        unitAmountInr: { type: integer }
+        slotsTotal: { type: integer }
+        slotsClaimed: { type: integer }
+        slotsRemaining: { type: integer }
+        cadence: { $ref: "#/components/schemas/CareCadence" }
+    CarePlan:
+      type: object
+      required:
+        - id
+        - anonymousCode
+        - kind
+        - zoneName
+        - trustOrMasjidLabel
+        - householdSummary
+        - linkedJanazahId
+        - goalAmountInr
+        - committedAmountInr
+        - status
+        - slots
+        - createdAtIso
+      properties:
+        id: { type: string }
+        anonymousCode:
+          type: string
+          description: e.g. "#CBE-06". The only identifier ever shown for a family.
+        kind: { $ref: "#/components/schemas/CarePlanKind" }
+        zoneName: { type: string }
+        trustOrMasjidLabel: { type: string }
+        householdSummary: { type: string }
+        linkedJanazahId: { type: ["string", "null"] }
+        goalAmountInr:
+          type: integer
+          description: Monthly goal for monthly plans, total goal for zakat_ul_fitr
+        committedAmountInr: { type: integer }
+        status: { $ref: "#/components/schemas/CarePlanStatus" }
+        slots:
+          type: array
+          items:
+            $ref: "#/components/schemas/CareSlot"
+        createdAtIso: { type: string }
+    CareSlotInput:
+      type: object
+      required: [category, title, unitAmountInr, slotsTotal, cadence]
+      properties:
+        category: { $ref: "#/components/schemas/CareSlotCategory" }
+        title: { type: string, minLength: 2, maxLength: 80 }
+        unitAmountInr: { type: integer, minimum: 100 }
+        slotsTotal: { type: integer, minimum: 1 }
+        cadence: { $ref: "#/components/schemas/CareCadence" }
+    CarePlanInput:
+      type: object
+      required: [kind, zoneName, householdSummary, goalAmountInr, slots]
+      properties:
+        kind: { $ref: "#/components/schemas/CarePlanKind" }
+        zoneName: { type: string, minLength: 2, maxLength: 80 }
+        householdSummary:
+          type: string
+          minLength: 5
+          maxLength: 160
+          description: Non-identifying summary only
+        goalAmountInr: { type: integer, minimum: 100 }
+        linkedJanazahId: { type: string }
+        slots:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/CareSlotInput"
+    CommitmentInput:
+      type: object
+      required: [slotsCount, monthsCommitted]
+      properties:
+        slotId:
+          type: string
+          description: Omit for a free-amount pledge to the plan
+        slotsCount: { type: integer, minimum: 1 }
+        monthsCommitted:
+          type: integer
+          minimum: 1
+          maximum: 12
+          description: 1, 3, 6 or 12 for monthly slots. Forced to 1 for one-time slots.
+        amountInr:
+          type: integer
+          minimum: 100
+          description: Per-period amount. Required only when slotId is omitted.
+        donorCity:
+          type: string
+          maxLength: 60
+          description: Optional, e.g. "Bengaluru" or "Dubai"
+    CommitmentReceipt:
+      type: object
+      required:
+        - id
+        - planId
+        - anonymousCode
+        - slotTitle
+        - perPeriodInr
+        - totalInr
+        - monthsCommitted
+        - slotsCount
+        - trustOrMasjidLabel
+        - coordinationNote
+        - createdAtIso
+      properties:
+        id: { type: string }
+        planId: { type: string }
+        anonymousCode: { type: string }
+        slotTitle: { type: ["string", "null"] }
+        perPeriodInr: { type: integer }
+        totalInr: { type: integer }
+        monthsCommitted: { type: integer }
+        slotsCount: { type: integer }
+        trustOrMasjidLabel: { type: string }
+        coordinationNote:
+          type: string
+          description: e.g. "Commitment logged. Coordinate monthly transfer with Ukkadam Mahalla Care Trust"
+        createdAtIso: { type: string }
+    PublicCommitment:
+      type: object
+      description: Never contains a donor identity
+      required: [id, planId, anonymousCode, zoneName, slotTitle, donorCity, amountInr, monthsCommitted, slotsCount, createdAtIso]
+      properties:
+        id: { type: string }
+        planId: { type: string }
+        anonymousCode: { type: string }
+        zoneName: { type: string }
+        slotTitle: { type: ["string", "null"] }
+        donorCity:
+          type: string
+          description: Falls back to "Community Donor"
+        amountInr: { type: integer }
+        monthsCommitted: { type: integer }
+        slotsCount: { type: integer }
+        createdAtIso: { type: string }
+    MyCommitment:
+      type: object
+      required: [id, planId, anonymousCode, zoneName, trustOrMasjidLabel, slotTitle, amountInr, totalInr, monthsCommitted, slotsCount, createdAtIso]
+      properties:
+        id: { type: string }
+        planId: { type: string }
+        anonymousCode: { type: string }
+        zoneName: { type: string }
+        trustOrMasjidLabel: { type: string }
+        slotTitle: { type: ["string", "null"] }
+        amountInr: { type: integer }
+        totalInr: { type: integer }
+        monthsCommitted: { type: integer }
+        slotsCount: { type: integer }
+        createdAtIso: { type: string }
+    CareSummary:
+      type: object
+      required: [plansCount, householdsCount, goalAmountInr, committedAmountInr, fullyCoveredCount, commitmentsCount, donorCities, openSlotsCount]
+      properties:
+        plansCount: { type: integer }
+        householdsCount:
+          type: integer
+          description: Number of sole_breadwinner plans
+        goalAmountInr: { type: integer }
+        committedAmountInr: { type: integer }
+        fullyCoveredCount: { type: integer }
+        commitmentsCount: { type: integer }
+        openSlotsCount: { type: integer }
+        donorCities:
+          type: array
+          description: Distinct donor cities, most recent first
+          items:
+            type: string
+
+    DataSource:
+      type: string
+      enum: [live, fallback]
+      description: fallback data must be visibly labeled in the UI
+    Campaign:
+      type: object
+      required: [id, title, organizer, url, imageUrl, raisedAmount, goalAmount, currency, zakatVerified, category]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        organizer: { type: string }
+        url: { type: string }
+        imageUrl: { type: ["string", "null"] }
+        raisedAmount: { type: ["number", "null"] }
+        goalAmount: { type: ["number", "null"] }
+        currency: { type: string }
+        zakatVerified: { type: boolean }
+        category: { type: string }
+    CampaignsResponse:
+      type: object
+      required: [source, sourceLabel, campaigns]
+      properties:
+        source: { $ref: "#/components/schemas/DataSource" }
+        sourceLabel:
+          type: string
+          description: Human-readable label, e.g. "Sample campaigns. Live LaunchGood data not connected."
+        campaigns:
+          type: array
+          items:
+            $ref: "#/components/schemas/Campaign"
+    FatihahVerse:
+      type: object
+      required: [key, arabic, en]
+      properties:
+        key: { type: string }
+        arabic: { type: string }
+        en: { type: string }
+    FatihahResponse:
+      type: object
+      required: [source, surah, attribution, verses]
+      properties:
+        source: { $ref: "#/components/schemas/DataSource" }
+        surah: { type: string }
+        attribution:
+          type: string
+          description: Must be displayed with the verses
+        verses:
+          type: array
+          items:
+            $ref: "#/components/schemas/FatihahVerse"
+
+    DistributionLog:
+      type: object
+      required: [id, planId, anonymousCode, zoneName, monthLabel, summary, amountDisbursedInr, verifiedByLabel, proofPhotoUrl, loggedAtIso]
+      properties:
+        id: { type: string }
+        planId: { type: string }
+        anonymousCode: { type: string }
+        zoneName: { type: string }
+        monthLabel: { type: string }
+        summary: { type: string }
+        amountDisbursedInr: { type: integer }
+        verifiedByLabel: { type: string }
+        proofPhotoUrl: { type: ["string", "null"] }
+        loggedAtIso: { type: string }
+    DistributionLogInput:
+      type: object
+      required: [planId, monthLabel, summary, amountDisbursedInr]
+      properties:
+        planId: { type: string }
+        monthLabel: { type: string, minLength: 3, maxLength: 40, description: e.g. "December 2026" }
+        summary:
+          type: string
+          minLength: 5
+          maxLength: 240
+          description: Non-identifying delivery summary
+        amountDisbursedInr: { type: integer, minimum: 1 }
+    ZoneLedger:
+      type: object
+      required: [zoneName, plansCount, goalAmountInr, committedAmountInr, disbursedInr, deliveriesCount, commitmentsCount]
+      properties:
+        zoneName: { type: string }
+        plansCount: { type: integer }
+        goalAmountInr: { type: integer }
+        committedAmountInr: { type: integer }
+        disbursedInr: { type: integer }
+        deliveriesCount: { type: integer }
+        commitmentsCount: { type: integer }
+    LedgerSummary:
+      type: object
+      required: [totalDisbursedInr, deliveriesCount, totalCommittedInr, totalGoalInr, zones]
+      properties:
+        totalDisbursedInr: { type: integer }
+        deliveriesCount: { type: integer }
+        totalCommittedInr: { type: integer }
+        totalGoalInr: { type: integer }
+        zones:
+          type: array
+          items:
+            $ref: "#/components/schemas/ZoneLedger"
+    MasjidRegistration:
+      type: object
+      required: [id, orgName, zoneName, contactName, contactInfo, notes, createdAtIso]
+      properties:
+        id: { type: string }
+        orgName: { type: string }
+        zoneName: { type: string }
+        contactName: { type: string }
+        contactInfo: { type: string }
+        notes: { type: ["string", "null"] }
+        createdAtIso: { type: string }
+    MasjidRegistrationInput:
+      type: object
+      required: [orgName, zoneName, contactName, contactInfo]
+      properties:
+        orgName: { type: string, minLength: 2, maxLength: 120 }
+        zoneName: { type: string, minLength: 2, maxLength: 80 }
+        contactName: { type: string, minLength: 2, maxLength: 80 }
+        contactInfo: { type: string, minLength: 5, maxLength: 120 }
+        notes: { type: string, maxLength: 500 }

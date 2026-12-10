@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Mahalla"
+description = "Mahalla is a mobile-first civic PWA that turns a neighborhood Janazah alert into a zone-verified 12-month care plan for sole-breadwinner families. Anyone can browse funeral notices, RSVP, claim monthly care slots, calculate Zakat-ul-Fitr, and audit a public distribution ledger maintained by local zone reps."
+version = "1.0.0"
+id = "artifacts/mahalla"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22318
+
+[services.development]
+run = "pnpm --filter @workspace/mahalla run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mahalla", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mahalla/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22318"
+BASE_PATH = "/"

@@ -1,0 +1,1 @@
+- [DB invariants live in server code](db-invariants.md) — publishing drops SQL triggers/functions, so spec triggers are enforced in server transactions; keep it that way.
