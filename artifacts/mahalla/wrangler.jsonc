@@ -1,7 +1,9 @@
 // Static demo deploy on Cloudflare Workers (frontend + in-browser API).
 // pnpm --filter @workspace/mahalla run deploy:cloudflare
+// Deployed automatically on every push to main by .github/workflows/deploy.yml.
 {
   "name": "mahalla",
+  "account_id": "f9f52f02e32f508d9e8c023413dc56c4",
   "main": "dist/worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true
