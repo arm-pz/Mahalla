@@ -138,7 +138,7 @@ function Campaigns() {
         {q.isError && <ErrorState onRetry={() => q.refetch()} />}
         {q.data && (
           <Card>
-            {q.data.source === "fallback" && <Pill tone="warn" className="mb-2" data-testid="text-campaign-source">{q.data.sourceLabel}</Pill>}
+            {q.data.source === "fallback" && <Pill tone="brass" className="mb-2" data-testid="text-campaign-source">{q.data.sourceLabel}</Pill>}
             {q.data.campaigns.length === 0 ? (
               <p className="py-4 text-center text-[14px] text-ink-muted">No campaigns match this filter.</p>
             ) : (
@@ -279,9 +279,9 @@ export default function CarePage() {
           <>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
-                [s.householdsCount, "households"],
-                [s.openSlotsCount, "open slots"],
-                [s.commitmentsCount, "pledges"],
+                [s.householdsCount, plural(s.householdsCount, "household", "households")],
+                [s.openSlotsCount, plural(s.openSlotsCount, "open slot", "open slots")],
+                [s.commitmentsCount, plural(s.commitmentsCount, "pledge", "pledges")],
               ].map(([n, l]) => (
                 <div key={l as string}>
                   <div className="num text-[22px] font-semibold text-ink">{n}</div>
@@ -345,4 +345,8 @@ export default function CarePage() {
       {isZoneRep && <CreatePlanSheet open={creating} onClose={() => setCreating(false)} />}
     </div>
   );
+}
+
+function plural(n: number, one: string, many: string): string {
+  return n === 1 ? one : many;
 }
