@@ -62,6 +62,7 @@ export function mapsDirections(lat: number, lng: number): string {
 }
 
 export function absoluteUrl(path: string): string {
+  if (import.meta.env.VITE_HASH_ROUTING === "1") return `${window.location.origin}${window.location.pathname}#${path}`;
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return `${window.location.origin}${base}${path}`;
 }
