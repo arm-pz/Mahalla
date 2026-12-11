@@ -12,11 +12,11 @@ import {
   getGetJanazahSummaryQueryKey,
 } from "@workspace/api-client-react";
 import { Card, Pill, Button, Divider, Skeleton, ErrorState, linkBtn } from "@/components/ui-kit";
-import { StatusPill, QuorumBar, RsvpButton } from "@/components/janazah-bits";
+import { StatusPill, QuorumBar, RsvpButton, PrayerCompleted } from "@/components/janazah-bits";
 import { FatihahGuide } from "@/components/fatihah-guide";
 import { useRequireAuth, useSession } from "@/hooks/use-session";
 import { useToast } from "@/hooks/use-toast";
-import { SALAH_LABEL, clockTime, dayLabel, relativeToNow, mapsDirections, absoluteUrl, errorText, inr } from "@/lib/format";
+import { salahLabel, isPrayerCompleted, clockTime, dayLabel, relativeToNow, mapsDirections, absoluteUrl, errorText, inr } from "@/lib/format";
 
 function CarePlanStrip({ planId }: { planId: string }) {
   const p = useGetCarePlan(planId, { query: { enabled: !!planId, queryKey: getGetCarePlanQueryKey(planId) } });
@@ -81,7 +81,7 @@ export default function JanazahDetailPage() {
 
   const j = q.data;
   const shareUrl = absoluteUrl(`/janazah/${j.id}`);
-  const msg = `Janazah prayer for ${j.deceasedName}\n${j.mosqueName}, ${j.locality}\n${SALAH_LABEL[j.salahAnchor]} · ${dayLabel(j.prayerTimeIso)} ${clockTime(j.prayerTimeIso)}\n${shareUrl}`;
+  const msg = `Janazah prayer for ${j.deceasedName}\n${j.mosqueName}, ${j.locality}\n${salahLabel(j)} · ${dayLabel(j.prayerTimeIso)} ${clockTime(j.prayerTimeIso)}\n${shareUrl}`;
   const confirmDisabled = j.viewerIsCreator || j.viewerHasConfirmed || confirm.isPending;
 
   return (
@@ -105,7 +105,7 @@ export default function JanazahDetailPage() {
           <span className="text-[30px] font-semibold leading-none text-ink" data-testid="text-prayer-time">{clockTime(j.prayerTimeIso)}</span>
           <span className="text-[13px] text-ink-muted">{dayLabel(j.prayerTimeIso)} · {relativeToNow(j.prayerTimeIso)}</span>
         </div>
-        <p className="mt-1 text-[14px] text-ink">{SALAH_LABEL[j.salahAnchor]}</p>
+        <p className="mt-1 text-[14px] text-ink">{salahLabel(j)}</p>
         <p className="mt-2 flex items-start gap-1.5 text-[15px] text-ink"><MapPin size={16} className="mt-0.5 shrink-0 text-emerald" />{j.mosqueName}, {j.locality}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a href={mapsDirections(j.lat, j.lng)} target="_blank" rel="noreferrer" className={linkBtn.secondary} data-testid="link-directions">
@@ -117,9 +117,17 @@ export default function JanazahDetailPage() {
         </div>
         <Divider />
         <QuorumBar count={j.attendingCount} />
-        <RsvpButton j={j} className="mt-3 w-full" />
+        {isPrayerCompleted(j) ? <PrayerCompleted j={j} className="mt-3 w-full" /> : <RsvpButton j={j} className="mt-3 w-full" />}
       </Card>
 
+      {j.status === "mosque_verified" ? (
+        <Card data-testid="card-verified-provenance">
+          <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ok"><BadgeCheck size={17} /> Verified by {j.verifiedByLabel ?? "the mosque"}</p>
+          <p className="mt-0.5 text-[13px] text-ink-muted">
+            The mosque has verified this notice directly, so neighbor confirmations are no longer needed.
+          </p>
+        </Card>
+      ) : (
       <Card>
         <p className="text-[15px] font-semibold text-ink">Help keep notices truthful</p>
         <p className="mt-0.5 text-[13px] text-ink-muted">
@@ -136,11 +144,11 @@ export default function JanazahDetailPage() {
           </Button>
           {isZoneRep ? (
             <Button
-              disabled={j.status === "mosque_verified" || verify.isPending}
+              disabled={verify.isPending}
               onClick={() => verify.mutate({ id: j.id })}
               data-testid="button-mosque-verify"
             >
-              <BadgeCheck size={17} /> {j.status === "mosque_verified" ? "Mosque verified" : "Mosque Verify"}
+              <BadgeCheck size={17} /> Mosque Verify
             </Button>
           ) : (
             <p className="flex items-center gap-1.5 text-[12px] text-ink-muted" data-testid="text-verify-locked">
@@ -149,6 +157,7 @@ export default function JanazahDetailPage() {
           )}
         </div>
       </Card>
+      )}
 
       {j.linkedCarePlanId && <CarePlanStrip planId={j.linkedCarePlanId} />}
 

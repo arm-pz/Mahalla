@@ -45,7 +45,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto min-h-[100dvh] max-w-[440px] px-4 pb-10 pt-10">
+    <div className="mx-auto min-h-[100dvh] max-w-[440px] px-4 pb-10 pt-6">
+      <Link href="/" className="-ml-2 mb-2 inline-flex min-h-11 items-center px-2 text-[14px] font-semibold text-ink-muted hover:text-ink" data-testid="link-back-mahalla">
+        ← Back to Mahalla
+      </Link>
+      <br />
       <Link href={next} className="inline-flex min-h-11 items-center gap-2" data-testid="link-back-home">
         <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden>
           <path d="M6 28V15a10 10 0 0 1 20 0v13" fill="none" stroke="var(--brand-primary)" strokeWidth="2.4" />

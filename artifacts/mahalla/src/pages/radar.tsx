@@ -9,10 +9,10 @@ import {
   type ListJanazahsWindow,
 } from "@workspace/api-client-react";
 import { Card, Pill, Button, Segmented, SkeletonCard, ErrorState, EmptyState, Divider } from "@/components/ui-kit";
-import { StatusPill, QuorumBar, RsvpButton } from "@/components/janazah-bits";
+import { StatusPill, QuorumBar, RsvpButton, PrayerCompleted } from "@/components/janazah-bits";
 import { PostJanazahSheet } from "@/components/post-janazah";
 import { useRequireAuth } from "@/hooks/use-session";
-import { SALAH_LABEL, clockTime, dayLabel, relativeToNow } from "@/lib/format";
+import { salahLabel, isPrayerCompleted, clockTime, dayLabel, relativeToNow } from "@/lib/format";
 
 function useNow(ms = 30000) {
   const [now, setNow] = useState(Date.now());
@@ -37,7 +37,7 @@ function JanazahRow({ j, now, index }: { j: Janazah; now: number; index: number 
         <h3 className="font-display mt-2 text-[24px] leading-tight text-ink" data-testid={`text-deceased-${j.id}`}>{j.deceasedName}</h3>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-ink-muted">
           <span className="flex items-center gap-1"><MapPin size={14} /> {j.mosqueName}, {j.locality}</span>
-          <span className="flex items-center gap-1"><Clock size={14} /> {SALAH_LABEL[j.salahAnchor]}</span>
+          <span className="flex items-center gap-1"><Clock size={14} /> {salahLabel(j)}</span>
         </div>
         {(j.isDemoPinned || j.linkedCarePlanCode) && (
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -49,7 +49,7 @@ function JanazahRow({ j, now, index }: { j: Janazah; now: number; index: number 
       <Divider />
       <QuorumBar count={j.attendingCount} compact />
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <RsvpButton j={j} />
+        {isPrayerCompleted(j, now) ? <PrayerCompleted j={j} /> : <RsvpButton j={j} />}
         <Link href={`/janazah/${j.id}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-line text-[15px] font-semibold text-ink">
           Details & share
         </Link>

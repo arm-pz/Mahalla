@@ -15,6 +15,28 @@ export const SALAH_LABEL: Record<SalahAnchor, string> = {
   fixed_time: "Fixed time",
 };
 
+/**
+ * Salah label for a notice. Seeded demo notices (pinned, or named "(demo)")
+ * are re-timed relative to now, so their stored anchor can drift from the
+ * clock time; derive it from the local hour instead so the two always match.
+ * Anchors that people choose when posting are shown as given.
+ */
+export function salahLabel(j: { salahAnchor: SalahAnchor; prayerTimeIso: string; isDemoPinned: boolean; deceasedName: string }): string {
+  if (!j.isDemoPinned && !/\(demo\)$/.test(j.deceasedName)) return SALAH_LABEL[j.salahAnchor];
+  const h = new Date(j.prayerTimeIso).getHours();
+  if (h >= 5 && h < 12) return "Morning, after Fajr";
+  if (h >= 12 && h < 15) return SALAH_LABEL.after_dhuhr;
+  if (h >= 15 && h < 18) return SALAH_LABEL.after_asr;
+  if (h === 18) return SALAH_LABEL.after_maghrib;
+  return SALAH_LABEL.after_isha;
+}
+
+/** Past 24h: the prayer finished more than two hours ago (pinned demo notices never are). */
+export function isPrayerCompleted(j: { window?: string; prayerTimeIso: string; isDemoPinned: boolean }, now = Date.now()): boolean {
+  if (j.isDemoPinned) return false;
+  return j.window === "past_24h" || new Date(j.prayerTimeIso).getTime() < now - 2 * 60 * 60 * 1000;
+}
+
 export function clockTime(iso: string): string {
   return new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true });
 }
