@@ -85,10 +85,9 @@ export function TextArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
 
 export function SectionTitle({ eyebrow, title, action }: { eyebrow?: string; title: string; action?: ReactNode }) {
   return (
-    <div className="mb-3 mt-7 flex items-end justify-between gap-3">
+    <div className="mb-3 mt-9 flex items-end justify-between gap-3">
       <div>
-        {eyebrow && <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">{eyebrow}</div>}
-        <h2 className="font-display text-[22px] leading-tight text-ink">{title}</h2>
+        <h2 className="font-display text-[26px] leading-tight tracking-[-0.01em] text-ink" data-eyebrow={eyebrow}>{title}</h2>
       </div>
       {action}
     </div>

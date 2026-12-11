@@ -46,7 +46,7 @@ function PlanCard({ p, highlight, onClaim }: { p: CarePlan; highlight: boolean; 
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="num text-[17px] font-semibold text-ink">{p.anonymousCode}</div>
-          <div className={cn("text-[11px] font-semibold uppercase tracking-[0.12em]", p.kind === "sole_breadwinner" ? "text-warn" : "text-ink-muted")}>{KIND_LABEL[p.kind]}</div>
+          <div className={cn("text-[13px] font-medium", p.kind === "sole_breadwinner" ? "text-warn" : "text-ink-muted")}>{KIND_LABEL[p.kind]}</div>
         </div>
         <PlanStatus p={p} />
       </div>
