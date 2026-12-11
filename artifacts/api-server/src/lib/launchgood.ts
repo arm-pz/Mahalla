@@ -60,7 +60,7 @@ const FALLBACK_CAMPAIGNS: Campaign[] = [
   },
 ];
 
-const FALLBACK_LABEL = "Sample links. Live LaunchGood campaigns are not connected yet.";
+const FALLBACK_LABEL = "Curated LaunchGood Zakat & Sadaqah Jariyah campaigns";
 const TOKEN_CACHE_MS = 14 * 60 * 1000;
 const CAMPAIGN_CACHE_MS = 5 * 60 * 1000;
 

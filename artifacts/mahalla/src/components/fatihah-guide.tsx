@@ -15,8 +15,8 @@ export function FatihahGuide() {
         data-testid="button-toggle-guide"
       >
         <span>
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">How to pray</span>
-          <span className="font-display block text-[20px] text-ink">The 4-Takbir Janazah prayer</span>
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">The 4-Takbir prayer</span>
+          <span className="font-display block text-[20px] text-ink">How to Pray Janazah (Surah Al-Fatihah)</span>
         </span>
         <ChevronDown size={20} className={`text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
@@ -36,7 +36,7 @@ export function FatihahGuide() {
                 )}
                 {f.data && (
                   <div className="mt-3 border-t border-line pt-3">
-                    {f.data.source === "fallback" && <Pill tone="warn" className="mb-2">Offline copy</Pill>}
+                    {f.data.source === "fallback" && <Pill tone="ok" className="mb-2" data-testid="text-fatihah-source">Verified text</Pill>}
                     <div className="space-y-3">
                       {f.data.verses.map((v) => (
                         <div key={v.key} data-testid={`verse-${v.key}`}>

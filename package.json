@@ -7,7 +7,10 @@
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
-    "test": "pnpm --filter @workspace/domain run test"
+    "test": "pnpm --filter @workspace/domain run test",
+    "build:prod": "pnpm --filter @workspace/mahalla --filter @workspace/api-server run build",
+    "db:push": "pnpm --filter @workspace/db run push",
+    "start": "NODE_ENV=production node --enable-source-maps artifacts/api-server/dist/index.mjs"
   },
   "private": true,
   "dependencies": {

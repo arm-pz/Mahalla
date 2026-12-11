@@ -5,6 +5,16 @@ import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
 
+async function boot() {
+  // Static demo builds (claude.ai artifact, Cloudflare) answer /api/* in the browser.
+  if (import.meta.env.VITE_DEMO === '1') {
+    const { installDemoBackend } = await import('./demo/backend');
+    installDemoBackend();
+  }
+  render();
+}
+
+function render() {
 createRoot(document.getElementById('root')!, {
   // Keeps caught errors off reportError(), which would raise the dev overlay.
   onCaughtError: (error, errorInfo) => {
@@ -15,3 +25,6 @@ createRoot(document.getElementById('root')!, {
     <App />
   </ErrorBoundary>,
 );
+}
+
+void boot();

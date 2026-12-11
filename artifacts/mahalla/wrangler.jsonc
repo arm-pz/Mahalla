@@ -1,0 +1,8 @@
+// Static demo deploy on Cloudflare Workers (frontend + in-browser API).
+// pnpm --filter @workspace/mahalla run deploy:cloudflare
+{
+  "name": "mahalla",
+  "main": "dist/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true
+}

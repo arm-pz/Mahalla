@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, CircleDashed, Users } from "lucide-react";
+import { BadgeCheck, CircleDashed, HandHeart, Users } from "lucide-react";
 import {
   useToggleJanazahRsvp,
   getListJanazahsQueryKey,
@@ -60,6 +60,18 @@ export function QuorumBar({ count, compact }: { count: number; compact?: boolean
         </div>
       )}
     </div>
+  );
+}
+
+/** Shown instead of the RSVP button once the prayer is over. */
+export function PrayerCompleted({ j, className }: { j: Janazah; className?: string }) {
+  return (
+    <p
+      className={cn("flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-canvas px-2 text-center text-[14px] text-ink-muted", className)}
+      data-testid={`text-prayer-completed-${j.id}`}
+    >
+      <HandHeart size={16} className="shrink-0" /> Prayer completed · Make Du'a
+    </p>
   );
 }
 
