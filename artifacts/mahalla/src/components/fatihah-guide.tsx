@@ -15,7 +15,7 @@ export function FatihahGuide() {
         data-testid="button-toggle-guide"
       >
         <span>
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">The 4-Takbir prayer</span>
+          <span className="block text-[13px] font-medium text-ink-muted">The 4-Takbir prayer</span>
           <span className="font-display block text-[20px] text-ink">How to Pray Janazah (Surah Al-Fatihah)</span>
         </span>
         <ChevronDown size={20} className={`text-ink-muted transition-transform ${open ? "rotate-180" : ""}`} />

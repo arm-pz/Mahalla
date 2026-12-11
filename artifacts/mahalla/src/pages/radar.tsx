@@ -10,6 +10,7 @@ import {
 } from "@workspace/api-client-react";
 import { Card, Pill, Button, Segmented, SkeletonCard, ErrorState, EmptyState, Divider } from "@/components/ui-kit";
 import { StatusPill, QuorumBar, RsvpButton, PrayerCompleted } from "@/components/janazah-bits";
+import { RadarHero, CountUp } from "@/components/radar-hero";
 import { PostJanazahSheet } from "@/components/post-janazah";
 import { useRequireAuth } from "@/hooks/use-session";
 import { salahLabel, isPrayerCompleted, clockTime, dayLabel, relativeToNow } from "@/lib/format";
@@ -23,9 +24,9 @@ function useNow(ms = 30000) {
   return now;
 }
 
-function JanazahRow({ j, now, index }: { j: Janazah; now: number; index: number }) {
+function JanazahRow({ j, now }: { j: Janazah; now: number }) {
   return (
-    <Card className="rise" style={{ animationDelay: `${index * 50}ms` }} accent={j.linkedCarePlanId ? "brass" : undefined} data-testid={`card-janazah-${j.id}`}>
+    <Card accent={j.linkedCarePlanId ? "brass" : undefined} data-testid={`card-janazah-${j.id}`}>
       <Link href={`/janazah/${j.id}`} className="block" data-testid={`link-janazah-${j.id}`}>
         <div className="flex items-start justify-between gap-3">
           <div className="num flex items-baseline gap-2 text-ink">
@@ -69,23 +70,26 @@ export default function RadarPage() {
 
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-[28px] leading-none text-ink">Janazah Radar</h1>
-          <p className="mt-1 text-[13px] text-ink-muted" data-testid="text-radar-summary">
-            {s ? (
-              <>
-                <span className="num font-semibold text-ink">{s.activeCount}</span> active · <span className="num font-semibold text-ink">{s.attendingTotal}</span> attending · <span className="num font-semibold text-ink">{s.verifiedCount}</span> verified
-              </>
-            ) : (
-              "Soonest prayer first"
-            )}
-          </p>
-        </div>
-        <Button onClick={() => requireAuth(() => setPosting(true))} className="shrink-0 px-3" data-testid="button-post-janazah">
-          <Plus size={18} /> Post
+      <RadarHero>
+        <h1 className="font-display text-[46px] leading-[0.95] tracking-[-0.02em] sm:text-[64px]">Janazah Radar</h1>
+        <p className="mt-3 max-w-[34ch] text-[16px] leading-snug" style={{ color: "var(--sky-muted)" }}>
+          Funeral prayers near you, soonest first. Stand in the saff for a neighbor.
+        </p>
+        <p className="mt-4 flex items-baseline gap-5" data-testid="text-radar-summary">
+          {s ? (
+            <>
+              <span><CountUp value={s.activeCount} className="num block text-[30px] font-semibold leading-none" /><span className="text-[13px]" style={{ color: "var(--sky-muted)" }}>active</span></span>
+              <span><CountUp value={s.attendingTotal} className="num block text-[30px] font-semibold leading-none" /><span className="text-[13px]" style={{ color: "var(--sky-muted)" }}>attending</span></span>
+              <span><CountUp value={s.verifiedCount} className="num block text-[30px] font-semibold leading-none" /><span className="text-[13px]" style={{ color: "var(--sky-muted)" }}>verified</span></span>
+            </>
+          ) : (
+            <span className="text-[13px]" style={{ color: "var(--sky-muted)" }}>Soonest prayer first</span>
+          )}
+        </p>
+        <Button onClick={() => requireAuth(() => setPosting(true))} className="mt-5 px-5" style={{ background: "var(--btn-bg)", color: "var(--btn-ink)" }} data-testid="button-post-janazah">
+          <Plus size={18} /> Post a notice
         </Button>
-      </div>
+      </RadarHero>
 
       <Segmented
         testId="filter-window"
@@ -109,7 +113,7 @@ export default function RadarPage() {
             <Button variant="secondary" onClick={() => requireAuth(() => setPosting(true))}>Post a notice</Button>
           </EmptyState>
         )}
-        {list.data?.map((j, i) => <JanazahRow key={j.id} j={j} now={now} index={i} />)}
+        {list.data?.map((j) => <JanazahRow key={j.id} j={j} now={now} />)}
       </div>
 
       <p className="mt-6 text-center text-[12px] text-ink-muted">

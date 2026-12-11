@@ -27,7 +27,7 @@ function CarePlanStrip({ planId }: { planId: string }) {
   return (
     <Card accent="brass" data-testid="card-linked-care-plan">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-warn">Sole-Breadwinner Care Plan</span>
+        <span className="text-[13px] font-medium text-warn">Sole-Breadwinner Care Plan</span>
         <span className="num text-[14px] font-semibold text-ink">{plan.anonymousCode}</span>
       </div>
       <p className="mt-2 text-[15px] text-ink">{plan.householdSummary}</p>
