@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalla · Radar night</title>
+<meta name="claude:search" content="A design direction for the Mahalla Janazah app built around a live proximity radar: you at the centre, funeral prayers within 1, 2 and 3 km, a sweep that pings each notice, walking time and push alerts. Dark green-black with a coral accent. Shows phone screens and the colour, type and motion system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--sel);color:var(--sel-ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font:var(--display-weight,400) clamp(44px,7vw,88px)/.98 var(--display);letter-spacing:-.02em;margin:0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin:20px 0 0;color:var(--muted)}
+.decisions{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;max-width:44ch}
+.decisions li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.decisions svg{margin-top:4px}
+.replay{margin-top:28px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--btn-r,10px);border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.replay:active{transform:scale(.97)}
+.stage{position:relative;min-height:clamp(320px,42vw,520px);border-radius:var(--stage-r,24px);overflow:hidden;background:var(--stage)}
+.phones{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);justify-content:center;align-items:flex-start}
+.phone{width:min(360px,100%);flex:0 1 360px}
+.device{border-radius:44px;padding:10px;background:var(--device,#0d0f0e);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{display:flex;flex-direction:column;height:720px;border-radius:34px;overflow:hidden;overflow-y:auto;background:var(--screen);color:var(--screen-ink);position:relative;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.phone figcaption{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+.phone figcaption b{color:var(--ink);font-weight:600}
+h2{font:var(--display-weight,400) clamp(30px,3.6vw,46px)/1.05 var(--display);letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;padding:64px 12px 12px;font-size:13px;line-height:1.3}
+.sw b{display:block;font-size:14px}
+.spec{font-family:var(--display);font-size:clamp(34px,4vw,56px);line-height:1;margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td code{font-size:13px}
+.ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.ship li{background:var(--panel);border-radius:18px;padding:20px}
+.ship b{display:block;font-size:17px;margin-bottom:4px}
+.ship code{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+:root{--bg:#0c1614;--ink:#e8efe9;--muted:#a9b8b2;--accent:#ff7a59;--accent-ink:#0c1614;--sel:#ff7a59;--sel-ink:#0c1614;--focus:#ff7a59;--display:"Albert Sans",sans-serif;--display-weight:600;--body:"Albert Sans",system-ui,sans-serif;--stage:#0c1614;--screen:#0c1614;--screen-ink:#e8efe9;--rule:#2a3936;--panel:#14211e;--phones-bg:#101c19;--device:#000}
+.mono{font-family:'JetBrains Mono',monospace}
+.bigr{position:absolute;inset:0;display:grid;place-items:center;padding:12px}.bigr .radar{width:min(100%,460px);height:auto}
+.legend2{position:absolute;left:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:14px;font-size:13px}.legend2 p{margin:0;display:flex;gap:6px;align-items:center}.legend2 span{width:10px;height:10px;border-radius:50%}.dotc{background:#ff7a59}.dotw{background:#e8efe9}.dotg{background:#5d6d68}
+.radar .rl{font:10px 'JetBrains Mono',monospace;fill:#e8efe9;fill-opacity:.45}
+.radar .core{fill:#e8efe9}.radar .past .core{fill:#5d6d68}
+.radar .ping{stroke:#e8efe9;stroke-width:1.5;opacity:0}
+.radar .pl{font:600 11px 'Albert Sans',sans-serif;fill:#e8efe9}.radar .past .pl{fill:#a9b8b2}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding:18px 18px 0}.hd .mono{font-size:11px;color:#a9b8b2;margin:0}.brand{margin:0;font-weight:700;font-size:18px}.back{color:#e8efe9;text-decoration:none;font-weight:600}
+.rwrap{padding:6px 14px 0}.rwrap .radar{width:100%;height:auto}
+.list{padding:6px 14px 14px}.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #2a3936}.it.past{opacity:.55}
+.km{margin:0;color:#ff7a59;font-size:13px}.it h3{margin:0;font-size:15.5px;font-weight:600}.mt{margin:2px 0 0;font-size:12.5px;color:#a9b8b2}.n{margin:0;font-size:15px}
+.dist{padding:12px 18px 0}.big{margin:0;font-size:56px;line-height:1;font-weight:500}.big span{font:500 14px 'Albert Sans',sans-serif;color:#a9b8b2;margin-left:8px}
+.route{width:100%;height:auto;margin-top:10px}.legend{display:flex;justify-content:space-between;font-size:10.5px;color:#a9b8b2;margin:2px 0 0}
+.nbody{padding:16px 18px 20px}.nm{font-size:26px;line-height:1.1;margin:2px 0 6px;font-weight:600}.ver{display:flex;gap:6px;align-items:center;color:#9be0b8;font-size:13.5px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.grid p{margin:0;background:#14211e;border-radius:12px;padding:10px;font-size:12px;color:#a9b8b2}.grid span{display:block;color:#e8efe9;font-size:14px;margin-bottom:2px}
+.walkers{position:relative;height:16px;margin:0 0 14px;border-bottom:1px dashed #3a4a46}.walkers i{position:absolute;bottom:3px;width:7px;height:7px;border-radius:50%;background:#e8efe9;opacity:.8}.walkers i.me{background:#ff7a59;opacity:1}
+.go,.sec{width:100%;min-height:46px;border-radius:14px;border:0;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center;transition:transform 160ms var(--ease-out)}.go:active,.sec:active{transform:scale(.97)}
+.go{background:#ff7a59;color:#0c1614}.sec{background:#14211e;color:#e8efe9;margin-top:8px}
+.lock{padding:34px 16px 18px;text-align:center;background:#0f1d1a}.lock>.mono{font-size:58px;margin:0;font-weight:400}.date{margin:0 0 20px;color:#a9b8b2}
+.push{text-align:left;background:#1b2b27;border-radius:20px;padding:12px 14px}.app{margin:0;font:11px 'JetBrains Mono',monospace;color:#a9b8b2}.pt1{margin:4px 0 2px;font-weight:700}.pt2{margin:0;font-size:13.5px;color:#cfdad5}
+.pa{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.pa button{min-height:40px;border:0;border-radius:10px;background:#243733;color:#e8efe9;font-weight:600}.pa button:first-child{background:#ff7a59;color:#0c1614}
+.settings{padding:18px}.settings h3{margin:0 0 10px;font-size:17px}
+.seg{display:flex;gap:4px;background:#14211e;border-radius:12px;padding:4px}.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#a9b8b2;font-weight:600;font-size:13px}.seg button[aria-checked=true]{background:#e8efe9;color:#0c1614}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #2a3936;font-size:14.5px;cursor:pointer}.tg input{position:absolute;opacity:0}.tg i{width:44px;height:26px;border-radius:99px;background:#3a4a46;position:relative;flex:none;transition:background 200ms ease}.tg i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#e8efe9;transition:transform 200ms var(--ease-out)}.tg input:checked+i{background:#ff7a59}.tg input:checked+i::after{transform:translateX(18px)}.tg input:focus-visible+i{outline:2px solid #ff7a59;outline-offset:2px}
+.tabbar{margin-top:auto;flex:none;position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#0c1614;border-top:1px solid #2a3936}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 12px;font-size:11.5px;color:#a9b8b2;text-decoration:none}.tabbar a.on{color:#ff7a59}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--hero-bg,var(--bg));color:var(--hero-ink,var(--ink))">
+<div class="wrap hero">
+<div>
+<h1>Radar night</h1>
+<p class="lead">The product is already called the Janazah Radar. This direction takes it literally: you at the centre, every prayer within walking distance, and how long it takes to get there.</p>
+<ul class="decisions"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Distance first: 0.8 km and 11 minutes matter more than a list sorted by time.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>One sweep when the radar opens pings each notice; no endless spinning.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Push alerts by radius, with quiet hours between Isha and Fajr.</span></li></ul>
+<button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay the motion</button>
+</div>
+<div class="stage" id="stage"><div class="bigr"><svg class="radar" id="r0" viewBox="0 0 420 420" role="img" aria-label="Janazah notices within 3 km"><defs><linearGradient id="swr0" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59" stop-opacity="0"/><stop offset="1" stop-color="#ff7a59" stop-opacity=".35"/></linearGradient></defs><circle cx="210" cy="210" r="65.33333333333333" fill="none" stroke="#e8efe9" stroke-opacity=".16"/><text x="214" y="140.66666666666669" class="rl">1 km</text><circle cx="210" cy="210" r="130.66666666666666" fill="none" stroke="#e8efe9" stroke-opacity=".16"/><text x="214" y="75.33333333333334" class="rl">2 km</text><circle cx="210" cy="210" r="196" fill="none" stroke="#e8efe9" stroke-opacity=".16"/><text x="214" y="10" class="rl">3 km</text><g class="sweep" style="transform-origin:210px 210px"><path d="M210 210L406 210A196 196 0 0 0 382.0 116.0Z" fill="url(#swr0)"/><line x1="210" y1="210" x2="406" y2="210" stroke="#ff7a59" stroke-width="1.5"/></g><g class="pt" data-a="-40" transform="translate(250.0 176.4)"><circle r="6" class="core"/><circle r="6" class="ping" fill="none"/><text x="10" y="4" class="pl">Ukkadam Jamia · 6:30</text></g><g class="pt" data-a="130" transform="translate(109.2 330.1)"><circle r="6" class="core"/><circle r="6" class="ping" fill="none"/><text x="10" y="4" class="pl">Karumbukadai · 9:30</text></g><g class="pt past" data-a="215" transform="translate(124.4 150.0)"><circle r="4" class="core"/><circle r="6" class="ping" fill="none"/><text x="10" y="4" class="pl">Kottaimedu · 5:15</text></g><circle cx="210" cy="210" r="5" fill="#ff7a59"/><circle cx="210" cy="210" r="10" fill="none" stroke="#ff7a59" stroke-opacity=".5"/></svg><div class="legend2"><p><span class="dotc"></span>You</p><p><span class="dotw"></span>Upcoming prayer</p><p><span class="dotg"></span>Completed today</p></div></div></div>
+</div>
+</header>
+
+<section class="band" style="background:var(--phones-bg,var(--bg))">
+<div class="wrap">
+<h2>Where, then when</h2>
+<p class="sub">The radar answers the question a neighbour actually has: can I make it? Monospace is used only for measured things: distance, time, counts.</p>
+<div class="phones">
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><p class="brand">Mahalla</p><p class="mono">Ukkadam · 11.0°N 76.96°E</p></div>
+<div class="rwrap"><svg class="radar" id="r1" viewBox="0 0 320 320" role="img" aria-label="Janazah notices within 3 km"><defs><linearGradient id="swr1" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59" stop-opacity="0"/><stop offset="1" stop-color="#ff7a59" stop-opacity=".35"/></linearGradient></defs><circle cx="160" cy="160" r="48.666666666666664" fill="none" stroke="#e8efe9" stroke-opacity=".16"/><text x="164" y="107.33333333333334" class="rl">1 km</text><circle cx="160" cy="160" r="97.33333333333333" fill="none" stroke="#e8efe9" stroke-opacity=".16"/><text x="164" y="58.66666666666667" class="rl">2 km</text><circle cx="160" cy="160" r="146" fill="none" stroke="#e8efe9" stroke-opacity=".16"/><text x="164" y="10" class="rl">3 km</text><g class="sweep" style="transform-origin:160px 160px"><path d="M160 160L306 160A146 146 0 0 0 288.1 90.0Z" fill="url(#swr1)"/><line x1="160" y1="160" x2="306" y2="160" stroke="#ff7a59" stroke-width="1.5"/></g><g class="pt" data-a="-40" transform="translate(189.8 135.0)"><circle r="6" class="core"/><circle r="6" class="ping" fill="none"/><text x="10" y="4" class="pl">Ukkadam Jamia · 6:30</text></g><g class="pt" data-a="130" transform="translate(84.9 249.5)"><circle r="6" class="core"/><circle r="6" class="ping" fill="none"/><text x="10" y="4" class="pl">Karumbukadai · 9:30</text></g><g class="pt past" data-a="215" transform="translate(96.2 115.3)"><circle r="4" class="core"/><circle r="6" class="ping" fill="none"/><text x="10" y="4" class="pl">Kottaimedu · 5:15</text></g><circle cx="160" cy="160" r="5" fill="#ff7a59"/><circle cx="160" cy="160" r="10" fill="none" stroke="#ff7a59" stroke-opacity=".5"/></svg></div>
+<div class="list"><article class="it"><p class="mono km">0.8 km</p><div><h3>Abdul Kareem (demo)</h3><p class="mt">6:30 pm · After Maghrib · Ukkadam Jamia Masjid</p></div><p class="mono n">37</p></article><article class="it"><p class="mono km">2.4 km</p><div><h3>Fathima Beevi (demo)</h3><p class="mt">9:30 pm · After Isha · Karumbukadai Masjid</p></div><p class="mono n">0</p></article><article class="it past"><p class="mono km">1.6 km</p><div><h3>Haji Mohammed Ismail (demo)</h3><p class="mt">5:15 am · After Fajr · Kottaimedu Masjid</p></div><p class="mono n">112</p></article></div><nav class="tabbar" aria-label="Primary"><a href="#" class="on" aria-current="page" onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Janazah</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.9l-4.2 3.9"/><path d="m2 15 6 6"/></svg><span>Care & Fitr</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Ledger</span></a></nav></div></div><figcaption><b>Radar.</b> One sweep on open; the list below is sorted by distance.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><a href="#" onclick="return false" class="back">← Radar</a><p class="mono">0.8 km · NE</p></div>
+<div class="dist"><p class="mono big">11<span>min walk</span></p><svg viewBox="0 0 300 70" class="route" aria-hidden="true"><circle cx="16" cy="54" r="6" fill="#ff7a59"/><path d="M16 54 C 90 54, 140 16, 284 16" fill="none" stroke="#e8efe9" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 5" class="path"/><circle cx="284" cy="16" r="7" fill="#e8efe9"/></svg><p class="mono legend"><span>You</span><span>Ukkadam Jamia Masjid</span></p></div>
+<div class="nbody"><p class="mt">Janazah prayer for</p><h3 class="nm">Abdul Kareem (demo)</h3><p class="ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Verified by Ukkadam Jamia Masjid</p>
+<div class="grid"><p><span class="mono">6:30 pm</span>after Maghrib</p><p><span class="mono">in 3h 05m</span>leave by 6:15</p><p><span class="mono">37</span>going</p></div>
+<div class="walkers" aria-hidden="true"><i style="left:4%"></i><i style="left:10.6%"></i><i style="left:17.2%"></i><i style="left:23.799999999999997%"></i><i style="left:30.4%"></i><i style="left:37%"></i><i style="left:43.599999999999994%"></i><i style="left:50.199999999999996%"></i><i style="left:56.8%"></i><i style="left:63.4%"></i><i style="left:70%"></i><i style="left:76.6%"></i><i style="left:83.19999999999999%"></i><i style="left:89.8%"></i></div>
+<button class="go" type="button">I will attend</button><button class="sec" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button></div></div></div><figcaption><b>Notice.</b> Walking time and a leave-by time, with neighbours already on their way.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="lock"><p class="mono">6:12</p><p class="date">Thursday</p>
+<div class="push"><p class="app">MAHALLA · now</p><p class="pt1">Janazah 0.8 km away</p><p class="pt2">Abdul Kareem (demo), 6:30 pm after Maghrib at Ukkadam Jamia Masjid. 37 going.</p><div class="pa"><button type="button">I will attend</button><button type="button">Directions</button></div></div></div>
+<div class="settings"><h3>Alert me within</h3><div class="seg" role="radiogroup" aria-label="Alert radius"><button type="button" role="radio" aria-checked="false">1 km</button><button type="button" role="radio" aria-checked="true">2 km</button><button type="button" role="radio" aria-checked="false">3 km</button><button type="button" role="radio" aria-checked="false">Whole city</button></div>
+<label class="tg"><span>Quiet between Isha and Fajr</span><input type="checkbox" checked><i></i></label>
+<label class="tg"><span>Only mosque-verified notices</span><input type="checkbox"><i></i></label>
+<p class="mt">Alerts never say who posted the notice.</p></div></div></div><figcaption><b>Alerts.</b> A push someone can act on from the lock screen.</figcaption></figure>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Sample data, based on the app's demo notices and plans.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--sys-bg,var(--bg))">
+<div class="wrap">
+<h2>The system</h2>
+<p class="sub">A night instrument: green-black ground, soft white ink, and coral for exactly two things, you and the action.</p>
+<div class="sys">
+<div><h3 style="margin:0 0 14px;font-size:18px">Colour</h3><div class="sw"><div style="background:#0c1614;color:#e8efe9"><b>Night</b>#0c1614<br>ground</div><div style="background:#14211e;color:#e8efe9"><b>Panel</b>#14211e<br>surfaces</div><div style="background:#e8efe9;color:#0c1614"><b>Ink</b>#e8efe9<br>text</div><div style="background:#ff7a59;color:#0c1614"><b>Coral</b>#ff7a59<br>you, primary action</div><div style="background:#3a4a46;color:#e8efe9"><b>Ring</b>#3a4a46<br>distance rings, rules</div></div></div>
+<div><h3 style="margin:0 0 14px;font-size:18px">Type</h3><p class="spec" style="font-family:'Albert Sans',sans-serif;font-weight:600">Janazah 0.8 km away</p><p class="note">Albert Sans for names and copy: calm, open, readable at night.</p><p style="font:500 26px/1.2 'JetBrains Mono',monospace;margin:18px 0 4px">0.8 km · 11 min · 6:30 pm</p><p class="note">JetBrains Mono only for measurements, so numbers line up and read as data.</p></div>
+</div>
+<h3 style="margin:48px 0 14px;font-size:18px">Motion</h3>
+<div class="tbl"><table><thead><tr><th>Moment</th><th>What moves</th><th>Timing</th><th>Why</th></tr></thead><tbody><tr><td>Open the radar</td><td>One 360° sweep, linear; each notice pings as it passes</td><td><code>2.4s linear, once</code></td><td>Shows it just looked; then rests</td></tr><tr><td>Notice pinged</td><td>Ring expands and fades from the point</td><td><code>0.7s ease-out</code></td><td>Draws the eye to each prayer</td></tr><tr><td>Open a notice</td><td>Walking route draws from you to the masjid</td><td><code>0.8s power2.out</code></td><td>Explains distance at a glance</td></tr><tr><td>I will attend</td><td>Your dot joins the walkers heading in</td><td><code>0.45s power3.out</code></td><td>Turns an RSVP into movement</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--ship-bg,var(--bg))">
+<div class="wrap">
+<h2>What shipping it takes</h2>
+<p class="sub">Needs location, so it is the most product work, and the most demo-able.</p>
+<ul class="ship"><li><b>Radar view</b>SVG radar on Radar page from mosque coordinates.<br><code>radar.tsx · new radar-map.tsx</code></li><li><b>Distance and walk time</b>Mosque lat/long plus browser geolocation, opt-in.<br><code>lib/db schema · api-server janazah routes</code></li><li><b>Radius alerts</b>Web push with radius and quiet hours.<br><code>new alerts page · service worker</code></li></ul>
+<p class="note" style="margin-top:32px">Direction 4 of 5 for Mahalla · built with GSAP 3.12 · motion turns off when the device asks for reduced motion.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function sweep(svg){const sw=svg.querySelector('.sweep');const pts=[...svg.querySelectorAll('.pt')];if(reduce){gsap.set(sw,{opacity:0});return}
+ gsap.set(sw,{opacity:1,rotation:0,svgOrigin:undefined});const o={a:0};pts.forEach(p=>p.dataset.hit='');
+ gsap.to(o,{a:360,duration:2.4,ease:'none',onUpdate(){sw.style.transform='rotate('+o.a+'deg)';pts.forEach(p=>{let a=((+p.dataset.a)%360+360)%360;if(!p.dataset.hit&&o.a>=a){p.dataset.hit=1;const r=p.querySelector('.ping');gsap.fromTo(r,{attr:{r:6},opacity:.9},{attr:{r:22},opacity:0,duration:.7,ease:'power2.out'});gsap.fromTo(p.querySelector('.core'),{scale:1.6,transformOrigin:'center'},{scale:1,duration:.4,ease:'power2.out'})}})},onComplete(){gsap.to(sw,{opacity:0,duration:.4})}})}
+function route(){const p=$('.route .path');if(!p)return;const L=p.getTotalLength();p.style.strokeDasharray=L;if(reduce){p.style.strokeDasharray='3 5';return}gsap.fromTo(p,{strokeDashoffset:L},{strokeDashoffset:0,duration:.8,ease:'power2.out',onComplete(){p.style.strokeDasharray='3 5'}})}
+function play(){$$('.radar').forEach(sweep);route()}
+play();$('#replay').addEventListener('click',play);
+$$('.go,.pa button:first-child').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.done)return;b.dataset.done=1;b.textContent='Going';const w=$('.walkers');const me=document.createElement('i');me.className='me';me.style.left='0%';w.appendChild(me);if(!reduce)gsap.fromTo(me,{left:'0%',opacity:0},{left:'96%',opacity:1,duration:2.2,ease:'power2.inOut'});else me.style.left='96%'}));
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>$$('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b))));
+
+}
+</script>
+</body>
+</html>
