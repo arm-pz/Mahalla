@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalla · Tasbih</title>
+<meta name="claude:search" content="A design direction for the Mahalla Janazah app built around prayer beads. A string of 33 sandalwood beads moves with the scroll and can be tapped to count du&#39;a for the deceased. Notices stack like cards as you scroll. Deep teal with sandalwood. Shows phone screens and the colour, type and motion system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--sel);color:var(--sel-ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font:var(--display-weight,400) clamp(44px,7vw,88px)/.98 var(--display);letter-spacing:-.02em;margin:0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin:20px 0 0;color:var(--muted)}
+.decisions{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;max-width:44ch}
+.decisions li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.decisions svg{margin-top:4px}
+.replay{margin-top:28px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--btn-r,10px);border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.replay:active{transform:scale(.97)}
+.stage{position:relative;min-height:clamp(320px,42vw,520px);border-radius:var(--stage-r,24px);overflow:hidden;background:var(--stage)}
+.phones{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);justify-content:center;align-items:flex-start}
+.phone{width:min(360px,100%);flex:0 1 360px}
+.device{border-radius:44px;padding:10px;background:var(--device,#0d0f0e);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{display:flex;flex-direction:column;height:720px;border-radius:34px;overflow:hidden;overflow-y:auto;background:var(--screen);color:var(--screen-ink);position:relative;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.phone figcaption{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+.phone figcaption b{color:var(--ink);font-weight:600}
+h2{font:var(--display-weight,400) clamp(30px,3.6vw,46px)/1.05 var(--display);letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;padding:64px 12px 12px;font-size:13px;line-height:1.3}
+.sw b{display:block;font-size:14px}
+.spec{font-family:var(--display);font-size:clamp(34px,4vw,56px);line-height:1;margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td code{font-size:13px}
+.ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.ship li{background:var(--panel);border-radius:18px;padding:20px}
+.ship b{display:block;font-size:17px;margin-bottom:4px}
+.ship code{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+:root{--bg:#0e3b3f;--ink:#f3ece2;--muted:#b5c7c4;--accent:#e2c49b;--accent-ink:#0e3b3f;--sel:#e2c49b;--sel-ink:#0e3b3f;--focus:#e2c49b;--display:Fraunces,Georgia,serif;--body:Outfit,system-ui,sans-serif;--stage:#0a2c2f;--screen:#0e3b3f;--screen-ink:#f3ece2;--rule:#154a4f;--panel:#0a2c2f;--phones-bg:#0a2c2f;--device:#04191b}
+.stage{display:grid;align-content:center;padding:24px}
+.string{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation}
+.cord{fill:none;stroke:#7d6a52;stroke-width:2}
+.bd{fill:#5d7a74;cursor:pointer;transition:fill .3s}.bd.on{fill:#e2c49b}.bd:focus{outline:none}.bd:focus-visible{stroke:#f3ece2;stroke-width:3}
+.cnt{margin:6px 0 0;font-size:16px;color:#b5c7c4}.cnt b{font:600 34px/1 Fraunces,serif;color:#f3ece2;margin-right:4px}
+.stack{padding:80px max(20px,6vw) 120px;display:grid;gap:28px;justify-items:center;background:#0e3b3f}
+.shead{max-width:720px;justify-self:start}.shead h2{font:600 clamp(32px,4.5vw,56px)/1 Fraunces,serif;margin:0 0 12px;letter-spacing:-.02em}.shead p{margin:0;font-size:18px;color:#b5c7c4;max-width:46ch}
+.sc{position:sticky;top:calc(14vh + var(--i) * 22px);width:min(640px,100%);min-height:300px;background:#154a4f;border-radius:28px;padding:32px;display:grid;gap:8px;align-content:start;transform-origin:50% 0}
+.sc:nth-of-type(4){background:#e2c49b;color:#0e3b3f}.sc:nth-of-type(4) .a,.sc:nth-of-type(4) .bb{color:#2a4a48}.sc:nth-of-type(4) .b{background:#0e3b3f;color:#e2c49b}
+.sc h3{font:600 clamp(28px,3.5vw,40px)/1.05 Fraunces,serif;margin:2px 0 6px}.k{margin:0;font-size:14px;font-weight:600;color:#e2c49b}.sc:nth-of-type(4) .k{color:#0e3b3f}
+.a,.bb{margin:0;font-size:17px;color:#b5c7c4}.sc .b{margin-top:16px;justify-self:start;width:auto;padding:0 22px}
+.b{min-height:46px;border:0;border-radius:99px;background:#e2c49b;color:#0e3b3f;font:600 15px var(--body);cursor:pointer;width:100%;transition:transform 160ms var(--ease-out)}.b:active{transform:scale(.97)}
+.hd{padding:20px 16px 6px}.hd a{color:#f3ece2;text-decoration:none;font-size:14px}.t{font:600 30px/1.05 Fraunces,serif;margin:4px 0}
+.sm{margin:0;font-size:13.5px;color:#b5c7c4}
+.mstack{padding:10px 14px;display:grid}.mc{background:#154a4f;border-radius:22px;padding:16px;display:grid;gap:4px}.mc+.mc{margin-top:-6px;transform:scale(.95);background:#0a2c2f;transform-origin:50% 100%}.mc h3{font:600 22px/1.1 Fraunces,serif;margin:2px 0}
+.np{padding:6px 16px 20px;display:grid;gap:8px}.ar{font:400 28px/1.6 Amiri,serif;margin:4px 0;text-align:right}
+.np .string{margin:6px -8px}
+.ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}.ul li{display:grid;gap:0;background:#154a4f;border-radius:16px;padding:14px}.ul b{font:600 30px/1 Fraunces,serif;color:#e2c49b}.ul span{font-size:13.5px;color:#b5c7c4}
+.tabbar{margin-top:auto;flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#0a2c2f;border-top:1px solid #154a4f}.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 12px;font-size:11.5px;color:#b5c7c4;text-decoration:none}.tabbar a.on{color:#e2c49b}
+@media (max-width:760px){.sc{padding:24px;min-height:260px;top:calc(10vh + var(--i) * 16px)}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--hero-bg,var(--bg));color:var(--hero-ink,var(--ink))">
+<div class="wrap hero">
+<div>
+<h1>Tasbih</h1>
+<p class="lead">Most of what neighbours can do for the dead is pray. Here that becomes something you hold: a string of thirty-three beads that counts each du'a, privately.</p>
+<ul class="decisions"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Du'a is counted bead by bead; only the mahalla's total is ever shown.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Notices stack as you scroll, each settling gently under the next.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sandalwood is the only warm colour, on beads and the main action.</span></li></ul>
+<button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay the motion</button>
+</div>
+<div class="stage" id="stage"><div class="hbeads"><svg class="string" id="s1" viewBox="0 0 1000 220" role="group" aria-label="Prayer beads, tap to count"><path class="cord" d="M40 40 L68.75 52.74222824284288 L97.5 65.36174186209666 L126.25 77.7370080430801 L155 89.74884620746167 L183.75 101.2815757873797 L212.5 112.22413029254828 L241.25 122.47112694127391 L270 131.92388155425118 L298.75 140.49135893715578 L327.5 148.0910495993309 L356.25 154.64976436528616 L385 160.1043392264673 L413.75 164.40224364518716 L442.5 167.50208645241997 L471.25 169.3740144673856 L500 170 L528.75 169.3740144673856 L557.5 167.50208645241997 L586.25 164.40224364518716 L615 160.1043392264673 L643.75 154.64976436528616 L672.5 148.09104959933092 L701.25 140.49135893715584 L730 131.92388155425118 L758.75 122.47112694127391 L787.5 112.22413029254828 L816.25 101.28157578737972 L845 89.7488462074617 L873.75 77.73700804308011 L902.5 65.36174186209672 L931.25 52.742228242842906 L960 40.000000000000014"/><circle class="bd" data-i="0" cx="40.0" cy="40.0" r="12"/><circle class="bd" data-i="1" cx="68.8" cy="52.7" r="12"/><circle class="bd" data-i="2" cx="97.5" cy="65.4" r="12"/><circle class="bd" data-i="3" cx="126.3" cy="77.7" r="12"/><circle class="bd" data-i="4" cx="155.0" cy="89.7" r="12"/><circle class="bd" data-i="5" cx="183.8" cy="101.3" r="12"/><circle class="bd" data-i="6" cx="212.5" cy="112.2" r="12"/><circle class="bd" data-i="7" cx="241.3" cy="122.5" r="12"/><circle class="bd" data-i="8" cx="270.0" cy="131.9" r="12"/><circle class="bd" data-i="9" cx="298.8" cy="140.5" r="12"/><circle class="bd" data-i="10" cx="327.5" cy="148.1" r="15"/><circle class="bd" data-i="11" cx="356.3" cy="154.6" r="12"/><circle class="bd" data-i="12" cx="385.0" cy="160.1" r="12"/><circle class="bd" data-i="13" cx="413.8" cy="164.4" r="12"/><circle class="bd" data-i="14" cx="442.5" cy="167.5" r="12"/><circle class="bd" data-i="15" cx="471.3" cy="169.4" r="12"/><circle class="bd" data-i="16" cx="500.0" cy="170.0" r="12"/><circle class="bd" data-i="17" cx="528.8" cy="169.4" r="12"/><circle class="bd" data-i="18" cx="557.5" cy="167.5" r="12"/><circle class="bd" data-i="19" cx="586.3" cy="164.4" r="12"/><circle class="bd" data-i="20" cx="615.0" cy="160.1" r="12"/><circle class="bd" data-i="21" cx="643.8" cy="154.6" r="15"/><circle class="bd" data-i="22" cx="672.5" cy="148.1" r="12"/><circle class="bd" data-i="23" cx="701.3" cy="140.5" r="12"/><circle class="bd" data-i="24" cx="730.0" cy="131.9" r="12"/><circle class="bd" data-i="25" cx="758.8" cy="122.5" r="12"/><circle class="bd" data-i="26" cx="787.5" cy="112.2" r="12"/><circle class="bd" data-i="27" cx="816.3" cy="101.3" r="12"/><circle class="bd" data-i="28" cx="845.0" cy="89.7" r="12"/><circle class="bd" data-i="29" cx="873.8" cy="77.7" r="12"/><circle class="bd" data-i="30" cx="902.5" cy="65.4" r="12"/><circle class="bd" data-i="31" cx="931.3" cy="52.7" r="12"/><circle class="bd" data-i="32" cx="960.0" cy="40.0" r="15"/></svg><p class="cnt"><b class="cv">0</b> of 33 · tap a bead</p></div></div>
+</div>
+</header>
+
+<section class="stack" id="stack" aria-label="Tonight in the mahalla">
+<div class="shead"><h2>Tonight, one card at a time</h2><p>Each notice settles under the next, so nothing is lost and nothing shouts.</p></div>
+<article class="sc" style="--i:0"><p class="k">Janazah · verified</p><h3>Abdul Kareem (demo)</h3><p class="a">6:30 pm · After Maghrib · Ukkadam Jamia Masjid</p><p class="bb">37 attending · 0.8 km</p><button class="b" type="button">I will attend</button></article><article class="sc" style="--i:1"><p class="k">Janazah · reported</p><h3>Fathima Beevi (demo)</h3><p class="a">9:30 pm · After Isha · Karumbukadai Masjid</p><p class="bb">Reported by 1 of 2 · 2.4 km</p><button class="b" type="button">I can confirm</button></article><article class="sc" style="--i:2"><p class="k">Care plan #CBE-06</p><h3>Forty days of meals</h3><p class="a">For the household of Abdul Kareem (demo)</p><p class="bb">₹3,000 of ₹7,000 pledged</p><button class="b" type="button">Pledge a meal</button></article><article class="sc" style="--i:3"><p class="k">Du'a</p><h3>Remember them tonight</h3><p class="a">Allahummaghfir lahu warhamhu</p><p class="bb">Tap a bead for each du&#39;a</p><button class="b" type="button">Count with beads</button></article>
+</section>
+<section class="band" style="background:var(--phones-bg,var(--bg))">
+<div class="wrap">
+<h2>Beads in the hand</h2>
+<p class="sub">The beads appear only where du'a belongs: after a notice, and after the prayer.</p>
+<div class="phones">
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><p class="sm">Ukkadam · Thursday night</p><h3 class="t">Tonight</h3></div>
+<div class="mstack"><article class="mc" style="--d:0"><p class="k">After Maghrib · 6:30 pm</p><h3>Abdul Kareem (demo)</h3><p class="sm">Ukkadam Jamia Masjid</p><p class="sm">37 attending · 0.8 km</p></article><article class="mc" style="--d:1"><p class="k">After Isha · 9:30 pm</p><h3>Fathima Beevi (demo)</h3><p class="sm">Karumbukadai Masjid</p><p class="sm">0 attending · 2.4 km</p></article></div><nav class="tabbar" aria-label="Primary"><a href="#" class="on" aria-current="page" onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Janazah</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.9l-4.2 3.9"/><path d="m2 15 6 6"/></svg><span>Care & Fitr</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Ledger</span></a></nav></div></div><figcaption><b>Tonight.</b> Notices stack, newest on top.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><a href="#" onclick="return false">← Notice</a></div>
+<div class="np"><p class="sm">For Abdul Kareem (demo)</p><p class="ar" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ</p><p class="sm">O Allah, forgive him and have mercy on him.</p>
+<svg class="string" id="s2" viewBox="0 0 1000 220" role="group" aria-label="Prayer beads, tap to count"><path class="cord" d="M40 40 L68.75 52.74222824284288 L97.5 65.36174186209666 L126.25 77.7370080430801 L155 89.74884620746167 L183.75 101.2815757873797 L212.5 112.22413029254828 L241.25 122.47112694127391 L270 131.92388155425118 L298.75 140.49135893715578 L327.5 148.0910495993309 L356.25 154.64976436528616 L385 160.1043392264673 L413.75 164.40224364518716 L442.5 167.50208645241997 L471.25 169.3740144673856 L500 170 L528.75 169.3740144673856 L557.5 167.50208645241997 L586.25 164.40224364518716 L615 160.1043392264673 L643.75 154.64976436528616 L672.5 148.09104959933092 L701.25 140.49135893715584 L730 131.92388155425118 L758.75 122.47112694127391 L787.5 112.22413029254828 L816.25 101.28157578737972 L845 89.7488462074617 L873.75 77.73700804308011 L902.5 65.36174186209672 L931.25 52.742228242842906 L960 40.000000000000014"/><circle class="bd" data-i="0" cx="40.0" cy="40.0" r="12"/><circle class="bd" data-i="1" cx="68.8" cy="52.7" r="12"/><circle class="bd" data-i="2" cx="97.5" cy="65.4" r="12"/><circle class="bd" data-i="3" cx="126.3" cy="77.7" r="12"/><circle class="bd" data-i="4" cx="155.0" cy="89.7" r="12"/><circle class="bd" data-i="5" cx="183.8" cy="101.3" r="12"/><circle class="bd" data-i="6" cx="212.5" cy="112.2" r="12"/><circle class="bd" data-i="7" cx="241.3" cy="122.5" r="12"/><circle class="bd" data-i="8" cx="270.0" cy="131.9" r="12"/><circle class="bd" data-i="9" cx="298.8" cy="140.5" r="12"/><circle class="bd" data-i="10" cx="327.5" cy="148.1" r="15"/><circle class="bd" data-i="11" cx="356.3" cy="154.6" r="12"/><circle class="bd" data-i="12" cx="385.0" cy="160.1" r="12"/><circle class="bd" data-i="13" cx="413.8" cy="164.4" r="12"/><circle class="bd" data-i="14" cx="442.5" cy="167.5" r="12"/><circle class="bd" data-i="15" cx="471.3" cy="169.4" r="12"/><circle class="bd" data-i="16" cx="500.0" cy="170.0" r="12"/><circle class="bd" data-i="17" cx="528.8" cy="169.4" r="12"/><circle class="bd" data-i="18" cx="557.5" cy="167.5" r="12"/><circle class="bd" data-i="19" cx="586.3" cy="164.4" r="12"/><circle class="bd" data-i="20" cx="615.0" cy="160.1" r="12"/><circle class="bd" data-i="21" cx="643.8" cy="154.6" r="15"/><circle class="bd" data-i="22" cx="672.5" cy="148.1" r="12"/><circle class="bd" data-i="23" cx="701.3" cy="140.5" r="12"/><circle class="bd" data-i="24" cx="730.0" cy="131.9" r="12"/><circle class="bd" data-i="25" cx="758.8" cy="122.5" r="12"/><circle class="bd" data-i="26" cx="787.5" cy="112.2" r="12"/><circle class="bd" data-i="27" cx="816.3" cy="101.3" r="12"/><circle class="bd" data-i="28" cx="845.0" cy="89.7" r="12"/><circle class="bd" data-i="29" cx="873.8" cy="77.7" r="12"/><circle class="bd" data-i="30" cx="902.5" cy="65.4" r="12"/><circle class="bd" data-i="31" cx="931.3" cy="52.7" r="12"/><circle class="bd" data-i="32" cx="960.0" cy="40.0" r="15"/></svg><p class="cnt"><b class="cv">0</b> of 33</p><p class="sm">Private. Only the total for the mahalla is shown.</p></div></div></div><figcaption><b>Du'a.</b> Thirty-three beads; the count stays private.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><a href="#" onclick="return false">← Tonight</a></div>
+<div class="np"><h3 class="t">After the prayer</h3><p class="sm">Abdul Kareem (demo) · prayed 6:30 pm</p>
+<ul class="ul"><li><b>112</b><span>stood in the saff</span></li><li><b>2,871</b><span>du'a counted by neighbours</span></li><li><b>17 / 40</b><span>days of meals pledged</span></li></ul>
+<button class="b" type="button">Pledge a meal</button></div></div></div><figcaption><b>After.</b> The mahalla's du'a, totalled.</figcaption></figure>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Sample data, based on the app's demo notices and plans.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--sys-bg,var(--bg))">
+<div class="wrap">
+<h2>The system</h2>
+<p class="sub">Deep teal like a mosque at night, sandalwood beads, and soft light ink.</p>
+<div class="sys">
+<div><h3 style="margin:0 0 14px;font-size:18px">Colour</h3><div class="sw"><div style="background:#0e3b3f;color:#f3ece2"><b>Night teal</b>#0e3b3f<br>ground</div><div style="background:#0a2c2f;color:#f3ece2"><b>Deep teal</b>#0a2c2f<br>cards behind</div><div style="background:#154a4f;color:#f3ece2"><b>Card</b>#154a4f<br>top card</div><div style="background:#e2c49b;color:#0e3b3f"><b>Sandalwood</b>#e2c49b<br>beads, the action</div><div style="background:#f3ece2;color:#0e3b3f"><b>Ink</b>#f3ece2<br>text</div><div style="background:#b5c7c4;color:#0e3b3f"><b>Muted</b>#b5c7c4<br>supporting</div></div></div>
+<div><h3 style="margin:0 0 14px;font-size:18px">Type</h3><p class="spec" style="font-family:Fraunces,serif;color:#f3ece2">Remember them tonight</p><p class="note">Fraunces for headlines, soft and old.</p><p style="font:400 30px/1.6 Amiri,serif;margin:12px 0 0" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ</p><p class="note">Amiri for du'a in Arabic.</p><p style="font:500 20px/1.3 Outfit,sans-serif;margin:18px 0 4px">37 attending · 6:30 pm</p><p class="note">Outfit for the interface.</p></div>
+</div>
+<h3 style="margin:48px 0 14px;font-size:18px">Motion</h3>
+<div class="tbl"><table><thead><tr><th>Moment</th><th>What moves</th><th>Timing</th><th>Why</th></tr></thead><tbody><tr><td>Scroll the page</td><td>The bead string sways and slides</td><td><code>scrubbed parallax</code></td><td>The beads feel held, not printed</td></tr><tr><td>Tap a bead</td><td>It slides along the cord and warms</td><td><code>0.45 s power3.out</code></td><td>A count you can feel</td></tr><tr><td>Every eleventh</td><td>A larger bead marks the third</td><td><code>a slower 0.7 s settle</code></td><td>Rhythm, like a real tasbih</td></tr><tr><td>Cards stack</td><td>Earlier cards shrink and dim</td><td><code>scrubbed, pinned per card</code></td><td>Nothing disappears, the latest leads</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--ship-bg,var(--bg))">
+<div class="wrap">
+<h2>What shipping it takes</h2>
+<p class="sub">A private counter with a public total, plus the stacked list.</p>
+<ul class="ship"><li><b>Du'a counter</b>Local count, sends only increments, no identity.<br><code>dua-beads.tsx · janazah routes</code></li><li><b>Mahalla total</b>Aggregate du'a per notice on the after screen.<br><code>lib/db dua_counts · janazah-detail.tsx</code></li><li><b>Stacked notices</b>Sticky stack on Today with scale-down.<br><code>radar.tsx</code></li></ul>
+<p class="note" style="margin-top:32px">Direction 9 of 9 for Mahalla · built with GSAP 3.12 and ScrollTrigger · motion turns off when the device asks for reduced motion.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+// Beads: tap (or Enter/Space) counts the next bead; the bead slides along the cord and warms.
+$$('.string').forEach(svg=>{const beads=$$('.bd',svg),box=svg.parentElement,cv=box.querySelector('.cv');let n=0;
+ beads.forEach(b=>{b.setAttribute('tabindex','0');b.setAttribute('role','button');b.setAttribute('aria-label','Count one du\'a')});
+ const count=()=>{if(n>=beads.length){n=0;beads.forEach(b=>b.classList.remove('on'));}const b=beads[n++];b.classList.add('on');cv.textContent=n;
+  if(!reduce){const big=(n%11===0);gsap.fromTo(b,{x:-14},{x:0,duration:big?.7:.45,ease:'power3.out'});gsap.fromTo(b,{scale:1.25,transformOrigin:'50% 50%',transformBox:'fill-box'},{scale:1,duration:big?.7:.45,ease:'power3.out'})}};
+ svg.addEventListener('click',e=>{if(e.target.classList.contains('bd'))count()});
+ svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('bd')){e.preventDefault();count()}})});
+function intro(){if(reduce)return;gsap.fromTo('#s1 .bd',{y:-30,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out',stagger:.025})}
+intro();$('#replay').addEventListener('click',intro);
+if(!reduce&&window.ScrollTrigger){
+ // The hero string drifts and sways as the page scrolls away.
+ gsap.to('#s1',{yPercent:30,rotation:-3,ease:'none',scrollTrigger:{trigger:'#stage',start:'top top',end:'bottom top',scrub:true}});
+ // Stacking cards: each card shrinks and dims as the next one arrives over it.
+ const cs=$$('.sc');cs.forEach((c,i)=>{if(i===cs.length-1)return;gsap.to(c,{scale:.9,filter:'brightness(.6)',ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top '+(14+(i+1)*3)+'%',scrub:true}})});
+}
+$$('.sc .b,.screen .b').forEach(b=>b.addEventListener('click',()=>{if(b.textContent==='Count with beads'){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}if(b.dataset.done)return;b.dataset.done=1;b.textContent=b.textContent==='I can confirm'?'Confirmed, thank you':b.textContent==='Pledge a meal'?'Meal pledged':'You are coming'}));
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalla · Forty</title>
+<meta name="claude:search" content="A design direction for the Mahalla Janazah app built around one number: forty. A pinned horizontal scroll story moves through four panels while a giant numeral counts from one to forty to one hundred. White and ink with one leaf-green field. Shows phone screens and the colour, type and motion system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--sel);color:var(--sel-ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font:var(--display-weight,400) clamp(44px,7vw,88px)/.98 var(--display);letter-spacing:-.02em;margin:0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin:20px 0 0;color:var(--muted)}
+.decisions{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;max-width:44ch}
+.decisions li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.decisions svg{margin-top:4px}
+.replay{margin-top:28px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--btn-r,10px);border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.replay:active{transform:scale(.97)}
+.stage{position:relative;min-height:clamp(320px,42vw,520px);border-radius:var(--stage-r,24px);overflow:hidden;background:var(--stage)}
+.phones{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);justify-content:center;align-items:flex-start}
+.phone{width:min(360px,100%);flex:0 1 360px}
+.device{border-radius:44px;padding:10px;background:var(--device,#0d0f0e);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{display:flex;flex-direction:column;height:720px;border-radius:34px;overflow:hidden;overflow-y:auto;background:var(--screen);color:var(--screen-ink);position:relative;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.phone figcaption{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+.phone figcaption b{color:var(--ink);font-weight:600}
+h2{font:var(--display-weight,400) clamp(30px,3.6vw,46px)/1.05 var(--display);letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;padding:64px 12px 12px;font-size:13px;line-height:1.3}
+.sw b{display:block;font-size:14px}
+.spec{font-family:var(--display);font-size:clamp(34px,4vw,56px);line-height:1;margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td code{font-size:13px}
+.ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.ship li{background:var(--panel);border-radius:18px;padding:20px}
+.ship b{display:block;font-size:17px;margin-bottom:4px}
+.ship code{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+:root{--bg:#fbfaf7;--ink:#16181a;--muted:#5b5f63;--accent:#1f7a4d;--accent-ink:#fff;--sel:#1f7a4d;--sel-ink:#fff;--focus:#1f7a4d;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--stage:#fbfaf7;--screen:#fbfaf7;--screen-ink:#16181a;--rule:#e9e6df;--panel:#f1efe9;--phones-bg:#f1efe9;--device:#16181a}
+h1{font-weight:800;letter-spacing:-.04em}
+.stage{display:grid;align-content:center;padding:24px;transition:background-color .5s var(--ease-out)}.stage.full{background:#d8ecdf}
+.hero40{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.hero40 span{font:800 clamp(120px,22vw,260px)/.85 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em}.hero40 p{margin:0;font-size:18px;color:#5b5f63}
+.field{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:14px 0}.field i{aspect-ratio:1;border-radius:50%;background:#e9e6df}.field i.on{background:#16181a}.stage.full .field i.on{background:#1f7a4d}
+.hf{max-width:560px}
+.forty{position:relative;overflow:hidden;background:#fbfaf7;border-top:1px solid #e9e6df}
+.num{position:absolute;right:3vw;bottom:-4vw;font:800 38vw/.8 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:#e9e6df;pointer-events:none;user-select:none}
+.track{display:grid;gap:0}
+.pn{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;padding:80px max(24px,6vw);min-height:80vh}
+.pn:nth-child(2){background:#d8ecdf}
+.pk{font:800 22px/1 'Bricolage Grotesque',sans-serif;color:#1f7a4d;margin:0 0 12px}.pn h2{font:800 clamp(40px,6vw,84px)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;margin:0 0 18px;max-width:12ch}.lede{font-size:19px;line-height:1.5;max-width:44ch;margin:0;color:#2c2f32}
+.mini{background:#fff;border-radius:28px;padding:24px;box-shadow:0 0 0 8px #16181a;max-width:300px;justify-self:center;width:100%;display:grid;gap:10px}
+.sm{margin:0;font-size:14px;color:#5b5f63;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sm b{color:#16181a}.nm{font:700 24px/1.1 'Bricolage Grotesque',sans-serif;margin:0}
+.nn{font:800 64px/.9 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:0}.nn small{font-size:.38em;color:#5b5f63;letter-spacing:0}.nn.big{font-size:96px}
+.mini .field{grid-template-columns:repeat(10,1fr)}
+.rings circle{fill:none;stroke:#1f7a4d;stroke-width:2}.rings circle:nth-child(2){opacity:.6}.rings circle:nth-child(3){opacity:.3}.rings .me{fill:#16181a;stroke:none}.rings{width:100%;max-width:200px;justify-self:center}
+.bar{height:10px;border-radius:99px;background:#e9e6df;overflow:hidden}.bar i{display:block;height:100%;background:#1f7a4d}
+.b{min-height:46px;border:0;border-radius:99px;background:#1f7a4d;color:#fff;font:600 15px var(--body);cursor:pointer;width:100%;transition:transform 160ms var(--ease-out)}.b:active{transform:scale(.97)}
+/* live: pin and slide sideways */
+.forty.live{height:100vh}.forty.live .track{display:flex;height:100%;width:max-content}.forty.live .pn{width:100vw;height:100vh;min-height:0;flex:none}
+.hd{padding:20px 16px 6px}.hd a{color:#16181a;text-decoration:none;font-size:14px}.t{font:800 28px/1.05 'Bricolage Grotesque',sans-serif;margin:4px 0;letter-spacing:-.02em}
+.list{padding:8px 14px;display:grid;gap:10px}.c{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px}.c h3{margin:2px 0;font:700 19px/1.15 'Bricolage Grotesque',sans-serif}
+.cn{display:grid;justify-items:center;min-width:60px}.cn b{font:800 34px/1 'Bricolage Grotesque',sans-serif}.cn span{font-size:12px;color:#5b5f63}
+.np{padding:6px 16px 20px;display:grid;gap:8px}.np .field{grid-template-columns:repeat(10,1fr)}
+.days{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:8px 0}.days i{font-style:normal;font-size:11px;text-align:center;padding:7px 0;border-radius:8px;background:#e9e6df;color:#5b5f63}.days i.on{background:#1f7a4d;color:#fff}
+.tabbar{margin-top:auto;flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #e9e6df}.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 12px;font-size:11.5px;color:#5b5f63;text-decoration:none}.tabbar a.on{color:#1f7a4d}
+@media (max-width:760px){.pn{grid-template-columns:1fr;gap:28px;padding:56px 20px}.forty.live .pn{padding:72px 20px 32px;align-content:center}.forty.live .mini{max-width:240px;padding:16px}.forty.live .pn h2{font-size:40px}.forty.live .lede{font-size:16px}.num{font-size:60vw}}
+@media (max-width:760px) and (max-height:760px){.forty.live .mini{display:none}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--hero-bg,var(--bg));color:var(--hero-ink,var(--ink))">
+<div class="wrap hero">
+<div>
+<h1>Forty</h1>
+<p class="lead">One number carries the whole app. Forty believers praying over a Muslim is the hope behind every notice, so the interface counts toward it, out loud.</p>
+<ul class="decisions"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every count is out of forty, never a bare number of people.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A sideways scroll story, pinned, tells the four moments in order.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>One leaf-green field marks the moment forty is reached; the rest is white and ink.</span></li></ul>
+<button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay the motion</button>
+</div>
+<div class="stage" id="stage"><div class="hero40"><span id="h40">0</span><p>neighbours standing</p></div><div class="field hf" id="hf"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+</div>
+</header>
+
+<section class="forty" id="forty" aria-label="From one to forty">
+<div class="num" aria-hidden="true"><span id="big">1</span></div>
+<div class="track"><article class="pn" data-n="1"><div class="tx"><p class="pk">1</p><h2>A neighbour has passed.</h2><p class="lede">The family has a few hours. The notice reaches the mahalla in minutes, verified by their own masjid.</p></div><div class="mini"><p class="sm">Janazah · verified</p><p class="nm">Abdul Kareem (demo)</p><p class="sm">6:30 pm · Ukkadam Jamia Masjid</p><button class="b" type="button">I will attend</button></div></article><article class="pn" data-n="40"><div class="tx"><p class="pk">40</p><h2>Forty will stand.</h2><p class="lede">The Prophet, peace be upon him, said that when forty believers pray over a Muslim, Allah accepts their intercession for him. Mahalla counts toward forty.</p></div><div class="mini"><p class="nn">37<small>/40</small></p><div class="field"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><p class="sm">3 more for forty</p></div></article><article class="pn" data-n="100"><div class="tx"><p class="pk">100</p><h2>Then a hundred.</h2><p class="lede">Another narration speaks of a hundred. Alerts widen from 1 km to 3 km while the saff keeps filling.</p></div><div class="mini"><svg viewBox="0 0 200 200" class="rings" aria-hidden="true"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="92"/><circle class="me" cx="100" cy="100" r="5"/></svg><p class="sm">Alerting 3 km · 1,240 neighbours</p></div></article><article class="pn" data-n="37"><div class="tx"><p class="pk">After</p><h2>The family will not be alone.</h2><p class="lede">After the prayer, a care plan opens: meals for forty days, school fees, rent. Every rupee is public.</p></div><div class="mini"><p class="sm">Care plan #CBE-06</p><p class="nn">₹3,000<small> of ₹7,000</small></p><div class="bar"><i style="width:42.857142857142854%"></i></div><button class="b" type="button">Pledge a meal</button></div></article></div>
+</section>
+<section class="band" style="background:var(--phones-bg,var(--bg))">
+<div class="wrap">
+<h2>Counting toward forty</h2>
+<p class="sub">Every screen answers one question first: how close is this prayer to forty?</p>
+<div class="phones">
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><p class="sm">Ukkadam · today</p><h3 class="t">2 prayers</h3></div>
+<div class="list"><article class="c"><div class="cn"><b>37</b><span>/40</span></div><div><p class="sm">6:30 pm · After Maghrib</p><h3>Abdul Kareem (demo)</h3><p class="sm">Ukkadam Jamia Masjid · 0.8 km</p></div></article><article class="c"><div class="cn"><b>0</b><span>/40</span></div><div><p class="sm">9:30 pm · After Isha</p><h3>Fathima Beevi (demo)</h3><p class="sm">Karumbukadai Masjid · 2.4 km</p></div></article></div><nav class="tabbar" aria-label="Primary"><a href="#" class="on" aria-current="page" onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Janazah</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.9l-4.2 3.9"/><path d="m2 15 6 6"/></svg><span>Care & Fitr</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Ledger</span></a></nav></div></div><figcaption><b>Today.</b> The count leads each notice, out of forty.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><a href="#" onclick="return false">← Today</a></div>
+<div class="np"><p class="nn big">37<small>/40</small></p><div class="field"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><p class="sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Verified by Ukkadam Jamia Masjid</p><h3 class="t">Abdul Kareem (demo)</h3><p class="sm">6:30 pm · After Maghrib</p><button class="b" type="button">I will attend</button></div></div></div><figcaption><b>Notice.</b> Forty seats, filling as people commit.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><a href="#" onclick="return false">← Notice</a></div>
+<div class="np"><h3 class="t">Forty days of care</h3><p class="sm">Plan #CBE-06 · for the household</p>
+<div class="days"><i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i class="on">5</i><i class="on">6</i><i class="on">7</i><i class="on">8</i><i class="on">9</i><i class="on">10</i><i class="on">11</i><i class="on">12</i><i class="on">13</i><i class="on">14</i><i class="on">15</i><i class="on">16</i><i class="on">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i><i class="">32</i><i class="">33</i><i class="">34</i><i class="">35</i><i class="">36</i><i class="">37</i><i class="">38</i><i class="">39</i><i class="">40</i></div>
+<p class="sm"><b>17</b> of 40 days have a meal pledged</p><button class="b" type="button">Take day 18</button></div></div></div><figcaption><b>Care plan.</b> Forty days, one meal at a time.</figcaption></figure>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Sample data, based on the app's demo notices and plans.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--sys-bg,var(--bg))">
+<div class="wrap">
+<h2>The system</h2>
+<p class="sub">White, ink and a single green field. Scale is the lever: the numeral is twenty times body size.</p>
+<div class="sys">
+<div><h3 style="margin:0 0 14px;font-size:18px">Colour</h3><div class="sw"><div style="background:#fbfaf7;color:#16181a"><b>Paper</b>#fbfaf7<br>ground</div><div style="background:#16181a;color:#fbfaf7"><b>Ink</b>#16181a<br>text, counts</div><div style="background:#e9e6df;color:#16181a"><b>Stone</b>#e9e6df<br>empty seats</div><div style="background:#1f7a4d;color:#ffffff"><b>Leaf</b>#1f7a4d<br>forty reached, the action</div><div style="background:#d8ecdf;color:#16181a"><b>Leaf field</b>#d8ecdf<br>the green section</div><div style="background:#5b5f63;color:#fbfaf7"><b>Muted</b>#5b5f63<br>supporting text</div></div></div>
+<div><h3 style="margin:0 0 14px;font-size:18px">Type</h3><p class="spec" style="font:800 120px/0.9 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em">40</p><p class="note">Bricolage Grotesque at 800 for numerals; it carries the page.</p><p style="font:500 20px/1.3 'Instrument Sans',sans-serif;margin:18px 0 4px">37 of 40 standing · 6:30 pm</p><p class="note">Instrument Sans for everything else.</p></div>
+</div>
+<h3 style="margin:48px 0 14px;font-size:18px">Motion</h3>
+<div class="tbl"><table><thead><tr><th>Moment</th><th>What moves</th><th>Timing</th><th>Why</th></tr></thead><tbody><tr><td>Scroll the story</td><td>Panels slide sideways while pinned</td><td><code>scrubbed, 1 s smoothing</code></td><td>One idea per screen, in order</td></tr><tr><td>The numeral</td><td>Counts 1 → 40 → 100 with the scroll</td><td><code>snapped to whole numbers</code></td><td>The number is the narrative</td></tr><tr><td>Reaching forty</td><td>The ground turns leaf green</td><td><code>0.5 s ease-out, once</code></td><td>The one moment worth colour</td></tr><tr><td>I will attend</td><td>Your seat fills, count ticks up</td><td><code>0.4 s, press at .97</code></td><td>Commitment you can see</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--ship-bg,var(--bg))">
+<div class="wrap">
+<h2>What shipping it takes</h2>
+<p class="sub">Mostly a reframing: counts already exist; this shows them out of forty.</p>
+<ul class="ship"><li><b>Out-of-forty counts</b>Show attending as n/40 everywhere, with seats.<br><code>janazah-card.tsx · janazah-detail.tsx</code></li><li><b>Widening alerts</b>Expand alert radius until forty commit.<br><code>api notify job · lib/domain radius.ts</code></li><li><b>Forty days of care</b>Meal pledges by day on the care plan.<br><code>care-plan.tsx · plans routes</code></li></ul>
+<p class="note" style="margin-top:32px">Direction 8 of 9 for Mahalla · built with GSAP 3.12 and ScrollTrigger · motion turns off when the device asks for reduced motion.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+// Hero: count 0 → 40 and fill seats; at forty the ground turns green.
+function hero(){const el=$('#h40'),seats=$$('#hf i'),st=$('#stage');st.classList.remove('full');seats.forEach(s=>s.classList.remove('on'));
+ if(reduce){el.textContent=40;seats.forEach(s=>s.classList.add('on'));st.classList.add('full');return}
+ const o={v:0};gsap.to(o,{v:40,duration:2.4,ease:'power2.out',onUpdate(){const v=Math.round(o.v);el.textContent=v;seats.forEach((s,i)=>s.classList.toggle('on',i<v))},onComplete(){st.classList.add('full')}})}
+hero();$('#replay').addEventListener('click',hero);
+// Story: pin and scroll sideways, numeral scrubbed through each panel's number.
+const sec=$('#forty');
+if(!reduce&&window.ScrollTrigger){sec.classList.add('live');const track=$('.track',sec),pns=$$('.pn',sec),big=$('#big'),o={v:1};
+ const dist=()=>track.scrollWidth-window.innerWidth;
+ const tl=gsap.timeline({scrollTrigger:{trigger:sec,pin:true,scrub:1,end:()=>'+='+dist(),invalidateOnRefresh:true}});
+ tl.to(track,{x:()=>-dist(),ease:'none',duration:3},0);
+ tl.to(o,{v:40,duration:1,ease:'none',onUpdate(){big.textContent=Math.round(o.v)}},0).to(o,{v:100,duration:1,ease:'none',onUpdate(){big.textContent=Math.round(o.v)}},1).to(o,{v:40,duration:1,ease:'none',onUpdate(){big.textContent=Math.round(o.v)}},2);
+}else{$('#big').textContent='40'}
+$$('.screen .b,.mini .b').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.done)return;b.dataset.done=1;const t=b.textContent;b.textContent=t.startsWith('Take')?'Day 18 is yours':t.startsWith('Pledge')?'Meal pledged':'You are coming';const s=b.parentElement.querySelector('.field i:not(.on),.days i:not(.on)');if(s){s.classList.add('on');if(!reduce)gsap.from(s,{scale:.6,duration:.4,ease:'power3.out'})}const n=b.parentElement.querySelector('.nn');if(n&&n.firstChild.nodeType===3&&/^\d+$/.test(n.firstChild.textContent))n.firstChild.textContent=+n.firstChild.textContent+1}));
+
+}
+</script>
+</body>
+</html>
