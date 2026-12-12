@@ -99,6 +99,7 @@ td code{font-size:13px}
 </div>
 </header>
 
+
 <section class="band" style="background:var(--phones-bg,var(--bg))">
 <div class="wrap">
 <h2>Where, then when</h2>
@@ -142,17 +143,19 @@ td code{font-size:13px}
 <h2>What shipping it takes</h2>
 <p class="sub">Needs location, so it is the most product work, and the most demo-able.</p>
 <ul class="ship"><li><b>Radar view</b>SVG radar on Radar page from mosque coordinates.<br><code>radar.tsx · new radar-map.tsx</code></li><li><b>Distance and walk time</b>Mosque lat/long plus browser geolocation, opt-in.<br><code>lib/db schema · api-server janazah routes</code></li><li><b>Radius alerts</b>Web push with radius and quiet hours.<br><code>new alerts page · service worker</code></li></ul>
-<p class="note" style="margin-top:32px">Direction 4 of 5 for Mahalla · built with GSAP 3.12 · motion turns off when the device asks for reduced motion.</p>
+<p class="note" style="margin-top:32px">Direction 4 of 9 for Mahalla · built with GSAP 3.12 · motion turns off when the device asks for reduced motion.</p>
 </div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
 
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
 function sweep(svg){const sw=svg.querySelector('.sweep');const pts=[...svg.querySelectorAll('.pt')];if(reduce){gsap.set(sw,{opacity:0});return}
  gsap.set(sw,{opacity:1,rotation:0,svgOrigin:undefined});const o={a:0};pts.forEach(p=>p.dataset.hit='');

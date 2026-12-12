@@ -86,6 +86,7 @@ ${d.css}
 </div>
 </header>
 
+${d.story || ""}
 <section class="band" style="background:var(--phones-bg,var(--bg))">
 <div class="wrap">
 <h2>${d.phonesTitle}</h2>
@@ -115,17 +116,19 @@ ${d.screens.map((s) => `<figure class="phone" style="margin:0"><div class="devic
 <h2>What shipping it takes</h2>
 <p class="sub">${d.shipSub}</p>
 <ul class="ship">${d.ship.map(([t, b, f]) => `<li><b>${t}</b>${b}<br><code>${f}</code></li>`).join("")}</ul>
-<p class="note" style="margin-top:32px">Direction ${d.n} of 5 for Mahalla · built with GSAP 3.12${d.three ? " and three.js" : ""} · motion turns off when the device asks for reduced motion.</p>
+<p class="note" style="margin-top:32px">Direction ${d.n} of 9 for Mahalla · built with GSAP 3.12${d.scroll ? " and ScrollTrigger" : ""}${d.three ? " and three.js" : ""} · motion turns off when the device asks for reduced motion.</p>
 </div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 ${d.three ? '<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>' : ""}
+${d.scroll ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>' : ""}
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 ${d.js}
 }
 </script>

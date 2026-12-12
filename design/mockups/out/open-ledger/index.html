@@ -97,6 +97,7 @@ td code{font-size:13px}
 </div>
 </header>
 
+
 <section class="band" style="background:var(--phones-bg,var(--bg))">
 <div class="wrap">
 <h2>Money that shows its working</h2>
@@ -139,17 +140,19 @@ td code{font-size:13px}
 <h2>What shipping it takes</h2>
 <p class="sub">Builds on the existing care plans, commitments and distribution logs.</p>
 <ul class="ship"><li><b>Flow diagram</b>Ledger hero showing city → trust → household.<br><code>ledger.tsx</code></li><li><b>Trail of a month</b>Per-plan timeline from commitments and distribution logs.<br><code>new plan-trail.tsx · api-server ledger route</code></li><li><b>Slot meter</b>Care plan progress as slots, not a percentage bar.<br><code>care.tsx</code></li></ul>
-<p class="note" style="margin-top:32px">Direction 5 of 5 for Mahalla · built with GSAP 3.12 · motion turns off when the device asks for reduced motion.</p>
+<p class="note" style="margin-top:32px">Direction 5 of 9 for Mahalla · built with GSAP 3.12 · motion turns off when the device asks for reduced motion.</p>
 </div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
 
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
 function lanes(){$$('.flow .lane').forEach((p,i)=>{const L=p.getTotalLength();if(reduce)return;gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:.9,ease:'power2.out',delay:(p.classList.contains('out')?.6:0)+i*.08,onComplete(){p.style.strokeDasharray='none'}})})}
 function ticks(){$$('.tick').forEach(el=>{const to=+el.dataset.to;if(reduce)return;const o={v:0};gsap.to(o,{v:to,duration:1.2,ease:'power2.out',onUpdate:()=>el.textContent='₹'+Math.round(o.v).toLocaleString('en-IN')})})}
