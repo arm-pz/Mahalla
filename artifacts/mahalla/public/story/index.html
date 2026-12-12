@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalla: the family will not be alone</title>
+<meta name="description" content="Mahalla brings a Coimbatore neighbourhood to the janazah, counts the saff toward forty and a hundred, then keeps a year of quiet care going for the family left behind.">
+<meta name="claude:search" content="The story of Mahalla, a BuildGood hackathon entry from Coimbatore. A verified janazah notice reaches neighbours, the saff fills toward forty and then a hundred, and a zone rep opens a twelve-month care plan for the family with every delivery on a public ledger. Real screenshots of the live app and a link to the demo.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#f3f5f1; --mint:#d4e8dc; --deep:#0e3d2c; --ink:#10271f; --muted:#4a5c54; --on-deep:#e9f1ec; --on-deep-muted:#a9c2b6;
+  --brass:#b7862e; --brass-ink:#1b1408; --line:#c3d6ca;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif; --ar:"Noto Naskh Arabic","Amiri",serif;
+  --m:clamp(20px,5vw,72px); --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lime);color:var(--ink);font:400 18px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--lime);padding:10px 14px;z-index:9}.skip:focus{left:8px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.wrap{padding-inline:var(--m);max-width:1440px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--brass);color:var(--brass-ink);font:600 17px var(--sans);text-decoration:none;transition:transform 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.fine{font-size:14px;color:var(--muted)}
+
+/* Top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.brand{display:flex;gap:10px;align-items:center;font:400 26px var(--serif);text-decoration:none}
+.bar .open{font-weight:600;font-size:16px}
+
+/* 1. Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(24px,6vw,72px) clamp(64px,9vw,128px)}
+.hero h1{font-size:clamp(64px,10.5vw,168px);line-height:.88;letter-spacing:-.03em}
+.hero .lead{font-size:clamp(19px,1.6vw,22px);max-width:34ch;margin:32px 0 32px}
+.hero .fine{margin-top:14px}
+.notice{position:relative;background:#fffefb;color:var(--ink);padding:clamp(24px,3vw,40px);border-radius:6px;box-shadow:0 1px 0 #d9e2dc,0 24px 48px -28px rgba(16,39,31,.45);transform:rotate(-1.6deg);max-width:440px;justify-self:end;width:100%}
+.notice .ist{font:400 28px/1.9 var(--ar);text-align:center;direction:rtl}
+.notice .nm{font:400 clamp(36px,3.4vw,48px)/1 var(--serif);margin:14px 0 6px}
+.notice .rel{font-size:17px;color:var(--muted)}
+.notice .when{margin-top:22px;padding-top:18px;border-top:1px dashed #b9c9bf;font-size:17px}
+.notice .when b{display:block;font:400 30px/1.1 var(--serif)}
+.stamp{position:absolute;right:-18px;bottom:-26px;width:132px;height:132px;color:var(--brass)}
+.notice .tag{position:absolute;left:clamp(24px,3vw,40px);top:-12px;background:var(--ink);color:var(--lime);font-size:13px;padding:3px 10px;border-radius:99px}
+
+/* 2. Saff */
+.saff{background:var(--mint)}
+.saff-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(64px,9vw,120px)}
+.count{font:400 clamp(120px,17vw,260px)/.8 var(--serif);letter-spacing:-.04em;display:flex;align-items:baseline;gap:.08em}
+.count small{font-size:.2em;letter-spacing:0;color:var(--muted)}
+.beats{display:grid;margin-top:28px}
+.beat{grid-area:1/1}
+.beat h2{font-size:clamp(40px,4.6vw,68px);line-height:.95;margin-bottom:16px}
+.beat p{max-width:40ch}
+.beat blockquote{margin:0 0 14px;font:400 clamp(22px,2vw,28px)/1.25 var(--serif);max-width:30ch}
+.beat cite{display:block;font:400 14px var(--sans);color:var(--muted);font-style:normal;margin-bottom:14px}
+.rows{width:100%;height:auto;display:block}
+.rows .p{fill:#b4cdbf;transition:fill .25s}
+.rows .p.on{fill:var(--ink)}
+.rows .p.on.past{fill:#2f6b52}
+.rows .imam{fill:var(--ink)}.rows .bier{fill:var(--brass)}
+.saff.live{height:100vh;min-height:640px}
+.saff.live .saff-in{height:100%;padding-block:clamp(24px,6vh,72px)}
+.saff.live .beat{opacity:0;visibility:hidden}
+.saff.live .beat.cur{opacity:1;visibility:visible}
+.saff:not(.live) .beats{gap:48px;margin-top:0}
+.saff-in>div:first-child{display:flex;flex-direction:column}
+.saff:not(.live) .count{order:2;margin-top:48px}
+.saff:not(.live) .beat{grid-area:auto}
+
+/* 3. Statement */
+.deep{background:var(--deep);color:var(--on-deep)}
+.state{padding-block:clamp(88px,13vw,180px)}
+.state h2{font-size:clamp(52px,8.4vw,136px);line-height:.92;letter-spacing:-.03em;max-width:12ch}
+.state p{margin-top:36px;font-size:clamp(19px,1.6vw,22px);max-width:44ch;color:var(--on-deep-muted)}
+.state p b{color:var(--on-deep);font-weight:500}
+
+/* 4. Care */
+.care{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start;padding-block:clamp(80px,11vw,152px)}
+.care h2{font-size:clamp(48px,6vw,96px);line-height:.92}
+.care .txt p{margin-top:20px;max-width:40ch}
+.plan{background:#fff;border-radius:20px;padding:clamp(20px,2.6vw,32px)}
+.plan .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plan .code{font:400 40px/1 var(--serif)}
+.plan .sum{font-size:16px;color:var(--muted)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:22px}
+.mo{min-height:76px;border:0;border-radius:12px;background:var(--lime);color:var(--ink);font:500 15px var(--sans);display:grid;align-content:space-between;justify-items:start;padding:10px 12px;cursor:pointer;text-align:left;transition:transform 160ms var(--ease),background-color .25s}
+.mo:active{transform:scale(.97)}
+.mo span{font-size:13px;color:var(--muted)}
+.mo.taken{background:var(--deep);color:var(--on-deep);cursor:default}.mo.taken span{color:var(--on-deep-muted)}
+.mo.mine{background:var(--brass);color:var(--brass-ink)}.mo.mine span{color:var(--brass-ink)}
+.plan .foot{margin-top:18px;font-size:16px;min-height:1.6em}
+
+/* 5. Real app */
+.app{background:var(--mint)}
+.app-in{padding-block:clamp(80px,11vw,152px)}
+.app h2{font-size:clamp(48px,6vw,96px);line-height:.92;max-width:14ch}
+.app .sub{margin-top:20px;max-width:48ch}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(40px,5vw,64px);list-style:none;padding:0}
+.shots figure{margin:0}
+.phone{border-radius:28px;background:var(--ink);padding:7px}
+.phone img{border-radius:22px;width:100%}
+.shots figcaption{margin-top:14px;font-size:16px;max-width:30ch}
+.shots figcaption b{display:block;font:400 24px/1.1 var(--serif)}
+
+/* 6. Never */
+.never{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);padding-block:clamp(80px,11vw,152px)}
+.never h2{font-size:clamp(48px,6vw,96px);line-height:.92}
+.never ul{list-style:none;margin:0;padding:0}
+.never li{padding:22px 0;border-top:1px solid var(--line)}
+.never li:last-child{border-bottom:1px solid var(--line)}
+.never li b{display:block;font:400 clamp(28px,2.6vw,38px)/1.1 var(--serif)}
+.never li span{color:var(--muted)}
+
+/* 7. Close */
+.close{padding-block:clamp(96px,13vw,180px) 40px}
+.close h2{font-size:clamp(52px,8.4vw,136px);line-height:.92;letter-spacing:-.03em;max-width:13ch}
+.close p.lead{margin:32px 0;font-size:clamp(19px,1.6vw,22px);max-width:44ch;color:var(--on-deep-muted)}
+.close .fine{color:var(--on-deep-muted);margin-top:14px}
+.close nav{display:flex;gap:24px;flex-wrap:wrap;margin-top:72px;padding-top:28px;border-top:1px solid #2a5a47;font-size:16px}
+.close nav a{min-height:44px;display:inline-flex;align-items:center}
+.close .credit{margin-top:8px;font-size:14px;color:var(--on-deep-muted)}
+
+@media (max-width:900px){
+  .hero,.saff-in,.care,.never{grid-template-columns:minmax(0,1fr)}
+  .notice{justify-self:start;transform:rotate(-1deg);max-width:400px}
+  .stamp{width:104px;height:104px;right:-6px;bottom:-30px}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .saff.live .saff-in{align-content:center;gap:20px}
+  .saff.live .count{font-size:clamp(96px,26vw,140px)}
+  .saff.live .beats{margin-top:12px}
+  .saff.live .beat h2{font-size:36px;margin-bottom:10px}
+  .saff.live .beat blockquote{font-size:20px}
+  .saff.live .beat p{font-size:16px}
+}
+@media (max-width:900px) and (max-height:720px){.saff.live .beat p:not(.keep){display:none}}
+@media (max-width:420px){.months{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 24 24"><path d="M5 22V11a7 7 0 0 1 14 0v11" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+</svg>
+
+<header class="wrap bar">
+  <a class="brand" href="https://saff.site/"><svg width="22" height="22" aria-hidden="true"><use href="#arch"/></svg>Mahalla</a>
+  <a class="open" href="https://saff.site/">Open the app</a>
+</header>
+
+<main id="story">
+<!-- 1. The notice -->
+<section class="wrap hero" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">The family will not be alone.</h1>
+    <p class="lead">When a neighbour dies in Coimbatore, Mahalla brings the street to the janazah, then keeps a year of quiet care going for the family left behind.</p>
+    <a class="btn" href="https://saff.site/">Open the live demo</a>
+    <p class="fine">Families and donors in the demo are sample data. The flow is real.</p>
+  </div>
+  <article class="notice" aria-label="A sample janazah notice, verified by the masjid">
+    <span class="tag">Sample notice</span>
+    <p class="ist" lang="ar">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+    <h2 class="nm">Haji Mohammed Ismail</h2>
+    <p class="rel">Father of Abdul Kareem, has passed away.</p>
+    <p class="when"><b>Janazah after Asr, 4:45 pm</b>Ukkadam Jamia Masjid</p>
+    <svg class="stamp" id="stamp" viewBox="0 0 140 140" aria-hidden="true">
+      <defs><path id="ring" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
+      <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="70" cy="70" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text font-family="Instrument Sans,sans-serif" font-size="12.5" font-weight="600" fill="currentColor" letter-spacing="1.5"><textPath href="#ring">Ukkadam Jamia Masjid • Verified notice •</textPath></text>
+      <path d="M54 71l11 11 21-24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </article>
+</section>
+
+<!-- 2. The saff -->
+<section class="saff" id="saff" aria-labelledby="saff-h">
+  <div class="wrap saff-in">
+    <div>
+      <p class="count" aria-live="off"><span id="n">0</span><small id="of">of 40</small></p>
+      <div class="beats">
+        <div class="beat cur" data-to="0">
+          <h2 id="saff-h">A neighbour has passed.</h2>
+          <p class="keep">Anyone can post the notice. Two neighbours confirm it, the masjid marks it verified, and it reaches everyone who lives nearby.</p>
+        </div>
+        <div class="beat" data-to="40">
+          <h2>Forty will stand.</h2>
+          <blockquote>“If any Muslim dies and forty men who associate nothing with Allah stand over his prayer, Allah will accept them as intercessors for him.”</blockquote>
+          <cite>The Prophet, peace be upon him. Narrated by Ibn ʿAbbas, Sahih Muslim 948.</cite>
+          <p>So every notice counts toward forty. People tap to say they are coming, and the saff fills from behind the imam.</p>
+        </div>
+        <div class="beat" data-to="100">
+          <h2>Then a hundred.</h2>
+          <blockquote>“If a company of Muslims numbering one hundred pray over a dead person, all of them interceding for him, their intercession for him will be accepted.”</blockquote>
+          <cite>The Prophet, peace be upon him. Narrated by ʿAʾisha, Sahih Muslim 947.</cite>
+          <p>After forty, the notice keeps reaching neighbours, and the count keeps going.</p>
+        </div>
+      </div>
+    </div>
+    <svg class="rows" id="rows" viewBox="0 0 640 400" role="img" aria-label="The saff: one hundred places in five rows behind the imam and the bier"></svg>
+  </div>
+</section>
+
+<!-- 3. The turn -->
+<section class="deep" aria-labelledby="turn-h">
+  <div class="wrap state">
+    <h2 id="turn-h">A funeral lasts an hour. Rent is due every month.</h2>
+    <p><b>After the prayer, everyone goes home.</b> For a family that lost the person who earned, the bills keep coming. The help that does arrive is often public, comes once, and is hard to accept.</p>
+  </div>
+</section>
+
+<!-- 4. The care plan -->
+<section class="wrap care" aria-labelledby="care-h">
+  <div class="txt">
+    <h2 id="care-h">So the mahalla stays.</h2>
+    <p>A zone rep opens a care plan for the family under a code, never a name. Neighbours claim a month, from ₹100 to ₹1,500, for one month or all twelve.</p>
+    <p class="fine">Try it: claim an open month on this sample plan.</p>
+  </div>
+  <div class="plan" aria-labelledby="plan-code">
+    <div class="hd"><p class="code" id="plan-code">#CBE-06</p><p class="sum">Widow and three school-age children</p></div>
+    <div class="months" id="months"></div>
+    <p class="foot" id="planfoot" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 5. The real app -->
+<section class="app" aria-labelledby="app-h">
+  <div class="wrap app-in">
+    <h2 id="app-h">This is the app, running today.</h2>
+    <p class="sub">Screens from the live demo at saff.site. Every delivery is logged by zone, so anyone can see that care arrived without seeing who received it or who gave it.</p>
+    <ul class="shots">
+      <li><figure><div class="phone"><img src="img/radar.webp" width="585" height="1206" alt="Janazah Radar: funeral prayers nearby, soonest first, with 37 neighbours attending" loading="lazy"></div><figcaption><b>Janazah Radar</b>Prayers nearby, soonest first.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="img/notice.webp" width="585" height="1206" alt="A verified notice for Abdul Kareem, demo, with 37 of the first 40 places filled" loading="lazy"></div><figcaption><b>The notice</b>Verified by the masjid, counting to forty.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="img/care.webp" width="585" height="1206" alt="Care and Fitr: plan #CBE-06, ₹3,000 of ₹7,000 a month covered" loading="lazy"></div><figcaption><b>Care plans</b>Monthly slots under a family code.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="img/ledger.webp" width="585" height="1206" alt="Transparency ledger: goal, pledged and delivered by zone, with a delivery log" loading="lazy"></div><figcaption><b>The ledger</b>Every rupee, by zone and code.</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Never -->
+<section class="wrap never" aria-labelledby="never-h">
+  <h2 id="never-h">What the app never shows</h2>
+  <ul>
+    <li><b>The family's name.</b><span>Families are codes, like #CBE-06.</span></li>
+    <li><b>A donor's name.</b><span>Giving stays private.</span></li>
+    <li><b>A login wall.</b><span>Anyone can browse and say they are coming.</span></li>
+    <li><b>An AI reading anyone's grief.</b><span>The app makes no AI calls.</span></li>
+  </ul>
+</section>
+
+<!-- 7. Close -->
+<section class="deep" aria-labelledby="close-h">
+  <div class="wrap close">
+    <h2 id="close-h">Built in Coimbatore, for any street with a masjid.</h2>
+    <p class="lead">It runs in rupees through local masjids today. The pattern travels: a verified notice, a saff counted to forty, and a year of care. Post a notice, fill a saff and claim a month in the demo, with no sign-up.</p>
+    <a class="btn" href="https://saff.site/">Open the live demo</a>
+    <p class="fine">Families and donors in the demo are sample data. The flow is real.</p>
+    <nav aria-label="App sections"><a href="https://saff.site/">Janazah Radar</a><a href="https://saff.site/care">Care and Fitr</a><a href="https://saff.site/ledger">Ledger</a></nav>
+    <p class="credit">Mahalla is an entry for LaunchGood's BuildGood hackathon.</p>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Draw the saff: bier and imam in front, five rows of twenty behind.
+const svg = $('#rows'), NS = 'http://www.w3.org/2000/svg';
+const person = (x, y, s, cls) => { const g = document.createElementNS(NS, 'path'); g.setAttribute('class', cls);
+  g.setAttribute('d', `M${x} ${y - 9 * s}a${4.6 * s} ${4.6 * s} 0 1 1 0.01 0z M${x - 8 * s} ${y + 14 * s}v-6a${8 * s} ${8 * s} 0 0 1 ${16 * s} 0v6z`); svg.appendChild(g); return g; };
+const bier = document.createElementNS(NS, 'rect'); Object.entries({ x: 262, y: 6, width: 116, height: 24, rx: 12, class: 'bier' }).forEach(([k, v]) => bier.setAttribute(k, v)); svg.appendChild(bier);
+person(320, 70, 1.6, 'imam');
+const order = []; const cols = 20, rowsN = 5;
+for (let r = 0; r < rowsN; r++) {
+  const idx = [...Array(cols).keys()].sort((a, b) => Math.abs(a - 9.5) - Math.abs(b - 9.5));
+  const row = []; for (let c = 0; c < cols; c++) row[c] = person(21 + c * 31.5, 140 + r * 60, 1.28, 'p');
+  idx.forEach(c => order.push(row[c]));
+}
+const setN = v => { v = Math.round(v); $('#n').textContent = v; $('#of').textContent = v > 40 ? 'of 100' : 'of 40';
+  order.forEach((p, i) => { p.classList.toggle('on', i < v); p.classList.toggle('past', i < v && v > 40 && i < 40); }); };
+
+// Care plan: twelve months, some claimed by neighbours, open ones can be claimed here.
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const taken = { 0: '₹1,500', 1: '₹1,000', 2: '₹500', 4: '₹1,500', 5: '₹100', 8: '₹1,000' };
+const box = $('#months'), foot = $('#planfoot');
+const count = () => box.querySelectorAll('.taken,.mine').length;
+const say = () => { foot.textContent = `${count()} of 12 months have a neighbour.`; };
+months.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mo' + (taken[i] ? ' taken' : '');
+  b.innerHTML = `${m}<span>${taken[i] ? taken[i] + ' claimed' : 'Open'}</span>`;
+  if (taken[i]) { b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-label', `${m}, claimed`); } else b.setAttribute('aria-label', `Claim ${m}`);
+  b.addEventListener('click', () => { if (taken[i]) return; const mine = b.classList.toggle('mine'); b.querySelector('span').textContent = mine ? 'You, ₹500' : 'Open';
+    b.setAttribute('aria-label', mine ? `${m}, claimed by you. Tap to undo` : `Claim ${m}`);
+    foot.textContent = mine ? `You claimed ${m}. ${count()} of 12 months have a neighbour.` : `${m} is open again. ${count()} of 12 months have a neighbour.`; });
+  box.appendChild(b); });
+say();
+
+const hasGsap = !!(window.gsap && window.ScrollTrigger);
+// The one load moment: the masjid's stamp lands on the notice.
+if (hasGsap && !reduce) gsap.from('#stamp', { scale: 1.5, rotation: -24, opacity: 0, duration: .55, ease: 'power3.out', delay: .5, transformOrigin: '50% 50%' });
+
+// The signature: pin the saff and fill it with the scroll, 0 to 40 to 100.
+const saff = $('#saff'), beats = $$('.beat', saff);
+if (hasGsap && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  saff.classList.add('live');
+  const o = { v: 0 }; let cur = 0;
+  const show = k => { if (k === cur) return; beats[cur].classList.remove('cur'); beats[k].classList.add('cur');
+    gsap.fromTo(beats[k], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }); cur = k; };
+  gsap.timeline({ scrollTrigger: { trigger: saff, pin: true, start: 'top top', end: '+=260%', scrub: .6,
+      onUpdate: s => show(s.progress < .2 ? 0 : s.progress < .62 ? 1 : 2) } })
+    .to(o, { v: 0, duration: .5 })
+    .to(o, { v: 40, duration: 1.6, ease: 'none', onUpdate: () => setN(o.v) })
+    .to(o, { v: 40, duration: .4 })
+    .to(o, { v: 100, duration: 1.6, ease: 'none', onUpdate: () => setN(o.v) })
+    .to(o, { v: 100, duration: .3 });
+} else {
+  // Still version: the saff shown full, with the first forty marked, and all three beats in order.
+  setN(100); $('#n').textContent = '100';
+}
+}
+</script>
+</body>
+</html>
