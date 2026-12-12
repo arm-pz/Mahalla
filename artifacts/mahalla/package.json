@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
     "build": "vite build --config vite.config.ts",
-    "build:demo": "VITE_DEMO=1 BASE_PATH=/ vite build --config vite.config.ts --outDir dist/demo",
+    "build:demo": "rm -rf dist/demo && VITE_DEMO=1 BASE_PATH=/app/ vite build --config vite.config.ts --outDir dist/demo/app && node scripts/front-door.mjs",
     "build:artifact": "VITE_DEMO=1 VITE_HASH_ROUTING=1 BASE_PATH=./ vite build --config vite.config.ts --outDir dist/artifact",
     "build:worker": "pnpm run build:demo && node scripts/build-worker.mjs",
     "deploy:cloudflare": "pnpm run build:worker && npx -y wrangler@4 deploy",
