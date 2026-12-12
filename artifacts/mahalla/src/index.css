@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -134,9 +134,9 @@
   --chart-4: 22 78% 26%;
   --chart-5: 146 6% 36%;
 
-  --app-font-sans: 'Instrument Sans', system-ui, sans-serif;
-  --app-font-serif: 'Newsreader', Georgia, serif;
-  --app-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --app-font-sans: 'Work Sans', 'Noto Sans Tamil', 'Noto Naskh Arabic', system-ui, sans-serif;
+  --app-font-serif: 'Reem Kufi', 'Noto Sans Tamil', 'Noto Naskh Arabic', system-ui, sans-serif;
+  --app-font-mono: 'Work Sans', 'Noto Sans Tamil', system-ui, sans-serif;
   --radius: 0.5rem;
   --shadow-2xs: none; --shadow-xs: none; --shadow-sm: none; --shadow: none;
   --shadow-md: none; --shadow-lg: none; --shadow-xl: none; --shadow-2xl: none;
@@ -162,8 +162,9 @@
     color: var(--ink-primary);
     -webkit-tap-highlight-color: transparent;
   }
-  .font-display { font-family: var(--app-font-serif); font-optical-sizing: auto; }
-  .num { font-family: var(--app-font-mono); font-variant-numeric: tabular-nums; }
+  .font-display { font-family: var(--app-font-serif); }
+  .num { font-family: var(--app-font-sans); font-variant-numeric: tabular-nums lining-nums; }
+  .tamil { font-family: 'Noto Sans Tamil', var(--app-font-sans); line-height: 1.6; }
   .arabic { font-family: 'Noto Naskh Arabic', 'Amiri', serif; direction: rtl; line-height: 2.1; }
   :focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
