@@ -34,6 +34,54 @@ const D = [
     ground: "#f2f2ef", card: "#ffffff", ink: "#17181a", muted: "#56585c", accent: "#183d33", accentInk: "#eef3f0", brass: "#a87a2a", seat: "#d9dbd6",
     pair: [["Names and times", "Gloock"], ["Interface, numbers and Tamil", "Hind Madurai"], ["Arabic", "Noto Naskh Arabic"]],
   },
+  {
+    id: "e", name: "Readex Pro", tag: "Easiest to read for older eyes",
+    why: "Many people who receive a janazah alert are elderly. Readex Pro extends Lexend, a face designed to reduce reading effort, to Arabic, so the istirja and the English share one open, wide letter. Calm and plain; the hierarchy comes from size, not contrast.",
+    fonts: "family=Readex+Pro:wght@300..700",
+    disp: "'Readex Pro',sans-serif", dispW: 600, dispT: "-0.02em", body: "'Readex Pro',sans-serif", ar: "'Readex Pro',sans-serif", ta: "'Noto Sans Tamil',sans-serif",
+    ground: "#f1f4f3", card: "#ffffff", ink: "#132622", muted: "#4d5f5a", accent: "#145a46", accentInk: "#ecf6f2", brass: "#b08a3e", seat: "#cfdfda",
+    pair: [["Display, interface and Arabic", "Readex Pro"], ["Tamil", "Noto Sans Tamil"]],
+  },
+  {
+    id: "f", name: "El Messiri and Catamaran", tag: "Warm curves from Arabic script",
+    why: "El Messiri takes its Latin from the curves of Arabic Naskh, so English names feel related to the istirja above them. Catamaran is one family for Latin and Tamil with a friendly, even texture for the interface.",
+    fonts: "family=El+Messiri:wght@400..700&family=Catamaran:wght@400..700",
+    disp: "'El Messiri',sans-serif", dispW: 600, dispT: "0", body: "'Catamaran',sans-serif", ar: "'El Messiri',sans-serif", ta: "'Catamaran',sans-serif",
+    ground: "#f5f2ec", card: "#ffffff", ink: "#22190f", muted: "#5e5446", accent: "#2f5b3c", accentInk: "#f1f6f1", brass: "#a87b2f", seat: "#ddd5c6",
+    pair: [["Display and Arabic", "El Messiri"], ["Interface, numbers and Tamil", "Catamaran"]],
+  },
+  {
+    id: "g", name: "Amiri and Mukta Malar", tag: "Set like a printed mushaf",
+    why: "Amiri is a classical Naskh book face with a matching Latin, in the tradition of printed Qurans. It gives names and du'a the dignity of a book page. Mukta Malar, a Latin and Tamil family, keeps the buttons and counts modern and clear.",
+    fonts: "family=Amiri:ital,wght@0,400;0,700;1,400&family=Mukta+Malar:wght@400;500;600;700",
+    disp: "'Amiri',serif", dispW: 700, dispT: "0", body: "'Mukta Malar',sans-serif", ar: "'Amiri',serif", ta: "'Mukta Malar',sans-serif",
+    ground: "#f6f3ec", card: "#fffdf8", ink: "#1d1a14", muted: "#5d574b", accent: "#25503a", accentInk: "#f3f7f2", brass: "#a77b28", seat: "#e0d9c9",
+    pair: [["Names, du'a and Arabic", "Amiri"], ["Interface, numbers and Tamil", "Mukta Malar"]],
+  },
+  {
+    id: "h", name: "Noto system", tag: "Every script from one family",
+    why: "Noto was drawn so English, Arabic and Tamil match in weight and height. Noto Serif for names and times, Noto Sans for the interface, each with its Arabic and Tamil partner. Least distinctive, most consistent: nothing ever looks pasted in.",
+    fonts: "family=Noto+Serif:wght@400;600;700&family=Noto+Sans:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600",
+    disp: "'Noto Serif',serif", dispW: 600, dispT: "-0.01em", body: "'Noto Sans',sans-serif", ar: "'Noto Naskh Arabic',serif", ta: "'Noto Serif Tamil',serif",
+    ground: "#f3f4f2", card: "#ffffff", ink: "#16201c", muted: "#525c57", accent: "#1b5140", accentInk: "#eef5f1", brass: "#a98336", seat: "#d5dcd8",
+    pair: [["Names and times", "Noto Serif"], ["Interface", "Noto Sans"], ["Arabic", "Noto Naskh Arabic"], ["Tamil", "Noto Serif Tamil"]],
+  },
+  {
+    id: "i", name: "Marcellus and Figtree", tag: "Carved like a foundation stone",
+    why: "Marcellus is drawn from letters cut in stone, like the dedication slab at a masjid's gate. It is kept for names and big numbers only. Figtree is a clean, friendly sans for everything you read and tap.",
+    fonts: "family=Marcellus&family=Figtree:wght@400;500;600;700",
+    disp: "'Marcellus',serif", dispW: 400, dispT: "0", body: "'Figtree',sans-serif", ar: "'Noto Naskh Arabic',serif", ta: "'Noto Sans Tamil',sans-serif",
+    ground: "#f2f1ee", card: "#ffffff", ink: "#1b1d1c", muted: "#585b59", accent: "#204b3e", accentInk: "#eef4f1", brass: "#a58035", seat: "#dadad5",
+    pair: [["Names and numbers", "Marcellus"], ["Interface", "Figtree"], ["Arabic", "Noto Naskh Arabic"], ["Tamil", "Noto Sans Tamil"]],
+  },
+  {
+    id: "j", name: "Cairo", tag: "Modern Arabic signage",
+    why: "Cairo is a contemporary Arabic and Latin family built for screens and street signs. Bold for headings, regular for text, it feels current and confident, like a well-run community service rather than a memorial.",
+    fonts: "family=Cairo:wght@400..800",
+    disp: "'Cairo',sans-serif", dispW: 700, dispT: "-0.01em", body: "'Cairo',sans-serif", ar: "'Cairo',sans-serif", ta: "'Noto Sans Tamil',sans-serif",
+    ground: "#f0f3f2", card: "#ffffff", ink: "#0f2420", muted: "#4b5c58", accent: "#0f5446", accentInk: "#e9f5f1", brass: "#b48a35", seat: "#cddcd8",
+    pair: [["Display, interface and Arabic", "Cairo"], ["Tamil", "Noto Sans Tamil"]],
+  },
 ];
 
 const IST = "إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ";
@@ -90,7 +138,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahalla type directions</title>
-<meta name="claude:search" content="Four type directions for the Mahalla Janazah app, each shown on the same phone screen with a notice, the saff count and a care plan, with Arabic and Tamil samples. Compares Instrument, Reem Kufi, Anek and Gloock with Hind Madurai against the current Newsreader, Instrument Sans and IBM Plex Mono mix.">
+<meta name="claude:search" content="Ten type directions for the Mahalla Janazah app, each shown on the same phone screen with a notice, the saff count and a care plan, with Arabic and Tamil samples. Compares Instrument, Reem Kufi, Anek, Gloock with Hind Madurai, Readex Pro, El Messiri with Catamaran, Amiri with Mukta Malar, Noto, Marcellus with Figtree and Cairo against the current Newsreader, Instrument Sans and IBM Plex Mono mix.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${fontsHref}" rel="stylesheet">
 <style>
@@ -102,8 +150,10 @@ p{margin:0}h1,h2{margin:0;font-weight:400}
 header{padding:56px 0 24px}
 header h1{font:400 clamp(44px,6vw,80px)/.95 'Instrument Serif',serif;letter-spacing:-.02em}
 header p{margin-top:18px;max-width:60ch;font-size:18px}
-nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-nav.jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500}
+nav.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:28px}
+nav.glance a{display:grid;gap:2px;padding:14px 16px 16px;border-radius:16px;background:var(--g,#fff);color:var(--i,#18191b);text-decoration:none;transition:transform 160ms var(--ease)}nav.glance a:active{transform:scale(.97)}nav.glance a.today{background:#fff;color:#18191b}
+.gl{font:600 13px 'Instrument Sans',sans-serif;opacity:.7}.gn{font:var(--dw) 26px/1.05 var(--disp);letter-spacing:var(--dt);margin-top:4px}.gt{font:var(--dw) 20px/1.2 var(--disp);font-variant-numeric:tabular-nums}.gf{margin-top:6px;font:500 13.5px 'Instrument Sans',sans-serif;opacity:.75}
+
 .now{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;padding:40px 0;border-top:1px solid var(--line);margin-top:32px}
 .now h2{font:400 36px/1 'Instrument Serif',serif}
 .now ul{margin:16px 0 0;padding-left:20px}.now li{margin:8px 0;max-width:62ch}
@@ -153,8 +203,8 @@ footer{padding:40px 0 80px;color:var(--muted);font-size:15px;border-top:1px soli
 <main>
 <header class="wrap">
  <h1>Mahalla type directions</h1>
- <p>Four ways to set the app, each on the same screen: Janazah Radar, a notice with its Arabic and Tamil lines, the count to forty, and a care plan. Pick one and nothing changes in the app until you approve it.</p>
- <nav class="jump" aria-label="Directions"><a href="#now">Today</a>${D.map((d) => `<a href="#${d.id}">${d.id.toUpperCase()} ${d.name}</a>`).join("")}</nav>
+ <p>Ten ways to set the app, each on the same screen: Janazah Radar, a notice with its Arabic and Tamil lines, the count to forty, and a care plan. Pick one and nothing changes in the app until you approve it.</p>
+ <nav class="glance" aria-label="All directions at a glance">${D.map((d) => `<a href="#${d.id}" style="--i:${d.ink};--m:${d.muted};--g:${d.ground};--disp:${d.disp};--dw:${d.dispW};--dt:${d.dispT};--body:${d.body}"><span class="gl">${d.id.toUpperCase()}</span><span class="gn" style="${d.dispS || ""}">Abdul Kareem</span><span class="gt" style="${d.dispS || ""}">7:45 pm&ensp;37/40</span><span class="gf">${d.name}</span></a>`).join("")}<a href="#now" class="today"><span class="gl">Now</span><span class="gn" style="font:500 26px/1.05 Newsreader,serif">Abdul Kareem</span><span class="gt" style="font:500 20px 'IBM Plex Mono',monospace">7:45 pm 37/40</span><span class="gf">What the app uses today</span></a></nav>
 </header>
 
 <section class="wrap now" id="now" aria-labelledby="now-h">

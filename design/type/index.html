@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahalla type directions</title>
-<meta name="claude:search" content="Four type directions for the Mahalla Janazah app, each shown on the same phone screen with a notice, the saff count and a care plan, with Arabic and Tamil samples. Compares Instrument, Reem Kufi, Anek and Gloock with Hind Madurai against the current Newsreader, Instrument Sans and IBM Plex Mono mix.">
+<meta name="claude:search" content="Ten type directions for the Mahalla Janazah app, each shown on the same phone screen with a notice, the saff count and a care plan, with Arabic and Tamil samples. Compares Instrument, Reem Kufi, Anek, Gloock with Hind Madurai, Readex Pro, El Messiri with Catamaran, Amiri with Mukta Malar, Noto, Marcellus with Figtree and Cairo against the current Newsreader, Instrument Sans and IBM Plex Mono mix.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=Anek+Latin:wdth,wght@75..125,400..700&family=Anek+Tamil:wdth,wght@75..125,400..700&family=Gloock&family=Hind+Madurai:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=Anek+Latin:wdth,wght@75..125,400..700&family=Anek+Tamil:wdth,wght@75..125,400..700&family=Gloock&family=Hind+Madurai:wght@400;500;600&family=Readex+Pro:wght@300..700&family=El+Messiri:wght@400..700&family=Catamaran:wght@400..700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Mukta+Malar:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&family=Noto+Sans:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600&family=Marcellus&family=Figtree:wght@400;500;600;700&family=Cairo:wght@400..800&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--page:#f5f5f2;--ink:#18191b;--muted:#55585c;--line:#dcdcd6;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
@@ -16,8 +16,10 @@ p{margin:0}h1,h2{margin:0;font-weight:400}
 header{padding:56px 0 24px}
 header h1{font:400 clamp(44px,6vw,80px)/.95 'Instrument Serif',serif;letter-spacing:-.02em}
 header p{margin-top:18px;max-width:60ch;font-size:18px}
-nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-nav.jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-weight:500}
+nav.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:28px}
+nav.glance a{display:grid;gap:2px;padding:14px 16px 16px;border-radius:16px;background:var(--g,#fff);color:var(--i,#18191b);text-decoration:none;transition:transform 160ms var(--ease)}nav.glance a:active{transform:scale(.97)}nav.glance a.today{background:#fff;color:#18191b}
+.gl{font:600 13px 'Instrument Sans',sans-serif;opacity:.7}.gn{font:var(--dw) 26px/1.05 var(--disp);letter-spacing:var(--dt);margin-top:4px}.gt{font:var(--dw) 20px/1.2 var(--disp);font-variant-numeric:tabular-nums}.gf{margin-top:6px;font:500 13.5px 'Instrument Sans',sans-serif;opacity:.75}
+
 .now{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start;padding:40px 0;border-top:1px solid var(--line);margin-top:32px}
 .now h2{font:400 36px/1 'Instrument Serif',serif}
 .now ul{margin:16px 0 0;padding-left:20px}.now li{margin:8px 0;max-width:62ch}
@@ -67,8 +69,8 @@ footer{padding:40px 0 80px;color:var(--muted);font-size:15px;border-top:1px soli
 <main>
 <header class="wrap">
  <h1>Mahalla type directions</h1>
- <p>Four ways to set the app, each on the same screen: Janazah Radar, a notice with its Arabic and Tamil lines, the count to forty, and a care plan. Pick one and nothing changes in the app until you approve it.</p>
- <nav class="jump" aria-label="Directions"><a href="#now">Today</a><a href="#a">A Instrument</a><a href="#b">B Kufi</a><a href="#c">C Anek</a><a href="#d">D Gloock and Hind Madurai</a></nav>
+ <p>Ten ways to set the app, each on the same screen: Janazah Radar, a notice with its Arabic and Tamil lines, the count to forty, and a care plan. Pick one and nothing changes in the app until you approve it.</p>
+ <nav class="glance" aria-label="All directions at a glance"><a href="#a" style="--i:#10271f;--m:#4a5c54;--g:#f3f5f1;--disp:'Instrument Serif',serif;--dw:400;--dt:-0.02em;--body:'Instrument Sans',sans-serif"><span class="gl">A</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Instrument</span></a><a href="#b" style="--i:#0d2b2a;--m:#4b605e;--g:#eef3f1;--disp:'Reem Kufi',sans-serif;--dw:500;--dt:0;--body:'Work Sans',sans-serif"><span class="gl">B</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Kufi</span></a><a href="#c" style="--i:#1a1a17;--m:#5a5850;--g:#f4f2ee;--disp:'Anek Latin',sans-serif;--dw:700;--dt:-0.01em;--body:'Anek Latin',sans-serif"><span class="gl">C</span><span class="gn" style="font-stretch:80%;">Abdul Kareem</span><span class="gt" style="font-stretch:80%;">7:45 pm&ensp;37/40</span><span class="gf">Anek</span></a><a href="#d" style="--i:#17181a;--m:#56585c;--g:#f2f2ef;--disp:'Gloock',serif;--dw:400;--dt:-0.01em;--body:'Hind Madurai',sans-serif"><span class="gl">D</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Gloock and Hind Madurai</span></a><a href="#e" style="--i:#132622;--m:#4d5f5a;--g:#f1f4f3;--disp:'Readex Pro',sans-serif;--dw:600;--dt:-0.02em;--body:'Readex Pro',sans-serif"><span class="gl">E</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Readex Pro</span></a><a href="#f" style="--i:#22190f;--m:#5e5446;--g:#f5f2ec;--disp:'El Messiri',sans-serif;--dw:600;--dt:0;--body:'Catamaran',sans-serif"><span class="gl">F</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">El Messiri and Catamaran</span></a><a href="#g" style="--i:#1d1a14;--m:#5d574b;--g:#f6f3ec;--disp:'Amiri',serif;--dw:700;--dt:0;--body:'Mukta Malar',sans-serif"><span class="gl">G</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Amiri and Mukta Malar</span></a><a href="#h" style="--i:#16201c;--m:#525c57;--g:#f3f4f2;--disp:'Noto Serif',serif;--dw:600;--dt:-0.01em;--body:'Noto Sans',sans-serif"><span class="gl">H</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Noto system</span></a><a href="#i" style="--i:#1b1d1c;--m:#585b59;--g:#f2f1ee;--disp:'Marcellus',serif;--dw:400;--dt:0;--body:'Figtree',sans-serif"><span class="gl">I</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Marcellus and Figtree</span></a><a href="#j" style="--i:#0f2420;--m:#4b5c58;--g:#f0f3f2;--disp:'Cairo',sans-serif;--dw:700;--dt:-0.01em;--body:'Cairo',sans-serif"><span class="gl">J</span><span class="gn" style="">Abdul Kareem</span><span class="gt" style="">7:45 pm&ensp;37/40</span><span class="gf">Cairo</span></a><a href="#now" class="today"><span class="gl">Now</span><span class="gn" style="font:500 26px/1.05 Newsreader,serif">Abdul Kareem</span><span class="gt" style="font:500 20px 'IBM Plex Mono',monospace">7:45 pm 37/40</span><span class="gf">What the app uses today</span></a></nav>
 </header>
 
 <section class="wrap now" id="now" aria-labelledby="now-h">
@@ -241,6 +243,234 @@ footer{padding:40px 0 80px;color:var(--muted);font-size:15px;border-top:1px soli
   </div>
  </div>
 </div>
+</section>
+<section class="dir" id="e" aria-labelledby="e-h">
+ <div class="spec" style="--i:#132622;--m:#4d5f5a;--disp:'Readex Pro',sans-serif;--dw:600;--dt:-0.02em;--body:'Readex Pro',sans-serif;--ar:'Readex Pro',sans-serif;--ta:'Noto Sans Tamil',sans-serif">
+  <h2 id="e-h"><span class="letter">E</span> Readex Pro</h2>
+  <p class="tag">Easiest to read for older eyes</p>
+  <p class="big" style="">Forty will stand.</p>
+  <p class="nums" style="">7:45 pm&ensp;37 / 40&ensp;₹3,000</p>
+  <p class="sar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+  <p class="sta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+  <p class="why">Many people who receive a janazah alert are elderly. Readex Pro extends Lexend, a face designed to reduce reading effort, to Arabic, so the istirja and the English share one open, wide letter. Calm and plain; the hierarchy comes from size, not contrast.</p>
+  <dl><div><dt>Display, interface and Arabic</dt><dd>Readex Pro</dd></div><div><dt>Tamil</dt><dd>Noto Sans Tamil</dd></div></dl>
+  <button type="button" class="pick" data-pick="e" aria-pressed="false">Choose Readex Pro</button>
+ </div>
+ 
+<div class="phone" style="--g:#f1f4f3;--c:#ffffff;--i:#132622;--m:#4d5f5a;--a:#145a46;--ai:#ecf6f2;--b:#b08a3e;--s:#cfdfda;--disp:'Readex Pro',sans-serif;--dw:600;--dt:-0.02em;--body:'Readex Pro',sans-serif;--ar:'Readex Pro',sans-serif;--ta:'Noto Sans Tamil',sans-serif">
+ <div class="scr">
+  <div class="top"><span class="brand">Mahalla</span><span class="sign">Sign in</span></div>
+  <div class="hero"><p class="h" style="">Janazah Radar</p><p class="sub">Funeral prayers near you, soonest first.</p>
+   <div class="stats"><p><b>2</b>active</p><p><b>37</b>attending</p><p><b>1</b>verified</p></div></div>
+  <div class="card">
+   <div class="row"><p class="time" style="">7:45 pm</p><span class="ok">Mosque verified</span></div>
+   <p class="when">Today, in 2 h 56 min</p>
+   <p class="ist" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+   <p class="name" style="">Abdul Kareem</p>
+   <p class="meta">Ukkadam Jamia Masjid, after Isha</p>
+   <p class="ta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+   <div class="seats"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+   <div class="row"><p class="meta"><b>37</b> of 40 standing</p><p class="meta">3 more for forty</p></div>
+   <button type="button" class="btn">I will attend</button>
+  </div>
+  <div class="card plan">
+   <div class="row"><p class="code" style="">#CBE-06</p><span class="part">Partly covered</span></div>
+   <p class="meta">Widow and three school-age children</p>
+   <div class="bar"><i style="width:43%"></i></div>
+   <p class="meta"><b>₹3,000</b> of ₹7,000 a month</p>
+  </div>
+ </div>
+</div>
+</section>
+<section class="dir" id="f" aria-labelledby="f-h">
+ <div class="spec" style="--i:#22190f;--m:#5e5446;--disp:'El Messiri',sans-serif;--dw:600;--dt:0;--body:'Catamaran',sans-serif;--ar:'El Messiri',sans-serif;--ta:'Catamaran',sans-serif">
+  <h2 id="f-h"><span class="letter">F</span> El Messiri and Catamaran</h2>
+  <p class="tag">Warm curves from Arabic script</p>
+  <p class="big" style="">Forty will stand.</p>
+  <p class="nums" style="">7:45 pm&ensp;37 / 40&ensp;₹3,000</p>
+  <p class="sar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+  <p class="sta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+  <p class="why">El Messiri takes its Latin from the curves of Arabic Naskh, so English names feel related to the istirja above them. Catamaran is one family for Latin and Tamil with a friendly, even texture for the interface.</p>
+  <dl><div><dt>Display and Arabic</dt><dd>El Messiri</dd></div><div><dt>Interface, numbers and Tamil</dt><dd>Catamaran</dd></div></dl>
+  <button type="button" class="pick" data-pick="f" aria-pressed="false">Choose El Messiri and Catamaran</button>
+ </div>
+ 
+<div class="phone" style="--g:#f5f2ec;--c:#ffffff;--i:#22190f;--m:#5e5446;--a:#2f5b3c;--ai:#f1f6f1;--b:#a87b2f;--s:#ddd5c6;--disp:'El Messiri',sans-serif;--dw:600;--dt:0;--body:'Catamaran',sans-serif;--ar:'El Messiri',sans-serif;--ta:'Catamaran',sans-serif">
+ <div class="scr">
+  <div class="top"><span class="brand">Mahalla</span><span class="sign">Sign in</span></div>
+  <div class="hero"><p class="h" style="">Janazah Radar</p><p class="sub">Funeral prayers near you, soonest first.</p>
+   <div class="stats"><p><b>2</b>active</p><p><b>37</b>attending</p><p><b>1</b>verified</p></div></div>
+  <div class="card">
+   <div class="row"><p class="time" style="">7:45 pm</p><span class="ok">Mosque verified</span></div>
+   <p class="when">Today, in 2 h 56 min</p>
+   <p class="ist" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+   <p class="name" style="">Abdul Kareem</p>
+   <p class="meta">Ukkadam Jamia Masjid, after Isha</p>
+   <p class="ta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+   <div class="seats"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+   <div class="row"><p class="meta"><b>37</b> of 40 standing</p><p class="meta">3 more for forty</p></div>
+   <button type="button" class="btn">I will attend</button>
+  </div>
+  <div class="card plan">
+   <div class="row"><p class="code" style="">#CBE-06</p><span class="part">Partly covered</span></div>
+   <p class="meta">Widow and three school-age children</p>
+   <div class="bar"><i style="width:43%"></i></div>
+   <p class="meta"><b>₹3,000</b> of ₹7,000 a month</p>
+  </div>
+ </div>
+</div>
+</section>
+<section class="dir" id="g" aria-labelledby="g-h">
+ <div class="spec" style="--i:#1d1a14;--m:#5d574b;--disp:'Amiri',serif;--dw:700;--dt:0;--body:'Mukta Malar',sans-serif;--ar:'Amiri',serif;--ta:'Mukta Malar',sans-serif">
+  <h2 id="g-h"><span class="letter">G</span> Amiri and Mukta Malar</h2>
+  <p class="tag">Set like a printed mushaf</p>
+  <p class="big" style="">Forty will stand.</p>
+  <p class="nums" style="">7:45 pm&ensp;37 / 40&ensp;₹3,000</p>
+  <p class="sar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+  <p class="sta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+  <p class="why">Amiri is a classical Naskh book face with a matching Latin, in the tradition of printed Qurans. It gives names and du'a the dignity of a book page. Mukta Malar, a Latin and Tamil family, keeps the buttons and counts modern and clear.</p>
+  <dl><div><dt>Names, du'a and Arabic</dt><dd>Amiri</dd></div><div><dt>Interface, numbers and Tamil</dt><dd>Mukta Malar</dd></div></dl>
+  <button type="button" class="pick" data-pick="g" aria-pressed="false">Choose Amiri and Mukta Malar</button>
+ </div>
+ 
+<div class="phone" style="--g:#f6f3ec;--c:#fffdf8;--i:#1d1a14;--m:#5d574b;--a:#25503a;--ai:#f3f7f2;--b:#a77b28;--s:#e0d9c9;--disp:'Amiri',serif;--dw:700;--dt:0;--body:'Mukta Malar',sans-serif;--ar:'Amiri',serif;--ta:'Mukta Malar',sans-serif">
+ <div class="scr">
+  <div class="top"><span class="brand">Mahalla</span><span class="sign">Sign in</span></div>
+  <div class="hero"><p class="h" style="">Janazah Radar</p><p class="sub">Funeral prayers near you, soonest first.</p>
+   <div class="stats"><p><b>2</b>active</p><p><b>37</b>attending</p><p><b>1</b>verified</p></div></div>
+  <div class="card">
+   <div class="row"><p class="time" style="">7:45 pm</p><span class="ok">Mosque verified</span></div>
+   <p class="when">Today, in 2 h 56 min</p>
+   <p class="ist" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+   <p class="name" style="">Abdul Kareem</p>
+   <p class="meta">Ukkadam Jamia Masjid, after Isha</p>
+   <p class="ta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+   <div class="seats"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+   <div class="row"><p class="meta"><b>37</b> of 40 standing</p><p class="meta">3 more for forty</p></div>
+   <button type="button" class="btn">I will attend</button>
+  </div>
+  <div class="card plan">
+   <div class="row"><p class="code" style="">#CBE-06</p><span class="part">Partly covered</span></div>
+   <p class="meta">Widow and three school-age children</p>
+   <div class="bar"><i style="width:43%"></i></div>
+   <p class="meta"><b>₹3,000</b> of ₹7,000 a month</p>
+  </div>
+ </div>
+</div>
+</section>
+<section class="dir" id="h" aria-labelledby="h-h">
+ <div class="spec" style="--i:#16201c;--m:#525c57;--disp:'Noto Serif',serif;--dw:600;--dt:-0.01em;--body:'Noto Sans',sans-serif;--ar:'Noto Naskh Arabic',serif;--ta:'Noto Serif Tamil',serif">
+  <h2 id="h-h"><span class="letter">H</span> Noto system</h2>
+  <p class="tag">Every script from one family</p>
+  <p class="big" style="">Forty will stand.</p>
+  <p class="nums" style="">7:45 pm&ensp;37 / 40&ensp;₹3,000</p>
+  <p class="sar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+  <p class="sta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+  <p class="why">Noto was drawn so English, Arabic and Tamil match in weight and height. Noto Serif for names and times, Noto Sans for the interface, each with its Arabic and Tamil partner. Least distinctive, most consistent: nothing ever looks pasted in.</p>
+  <dl><div><dt>Names and times</dt><dd>Noto Serif</dd></div><div><dt>Interface</dt><dd>Noto Sans</dd></div><div><dt>Arabic</dt><dd>Noto Naskh Arabic</dd></div><div><dt>Tamil</dt><dd>Noto Serif Tamil</dd></div></dl>
+  <button type="button" class="pick" data-pick="h" aria-pressed="false">Choose Noto system</button>
+ </div>
+ 
+<div class="phone" style="--g:#f3f4f2;--c:#ffffff;--i:#16201c;--m:#525c57;--a:#1b5140;--ai:#eef5f1;--b:#a98336;--s:#d5dcd8;--disp:'Noto Serif',serif;--dw:600;--dt:-0.01em;--body:'Noto Sans',sans-serif;--ar:'Noto Naskh Arabic',serif;--ta:'Noto Serif Tamil',serif">
+ <div class="scr">
+  <div class="top"><span class="brand">Mahalla</span><span class="sign">Sign in</span></div>
+  <div class="hero"><p class="h" style="">Janazah Radar</p><p class="sub">Funeral prayers near you, soonest first.</p>
+   <div class="stats"><p><b>2</b>active</p><p><b>37</b>attending</p><p><b>1</b>verified</p></div></div>
+  <div class="card">
+   <div class="row"><p class="time" style="">7:45 pm</p><span class="ok">Mosque verified</span></div>
+   <p class="when">Today, in 2 h 56 min</p>
+   <p class="ist" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+   <p class="name" style="">Abdul Kareem</p>
+   <p class="meta">Ukkadam Jamia Masjid, after Isha</p>
+   <p class="ta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+   <div class="seats"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+   <div class="row"><p class="meta"><b>37</b> of 40 standing</p><p class="meta">3 more for forty</p></div>
+   <button type="button" class="btn">I will attend</button>
+  </div>
+  <div class="card plan">
+   <div class="row"><p class="code" style="">#CBE-06</p><span class="part">Partly covered</span></div>
+   <p class="meta">Widow and three school-age children</p>
+   <div class="bar"><i style="width:43%"></i></div>
+   <p class="meta"><b>₹3,000</b> of ₹7,000 a month</p>
+  </div>
+ </div>
+</div>
+</section>
+<section class="dir" id="i" aria-labelledby="i-h">
+ <div class="spec" style="--i:#1b1d1c;--m:#585b59;--disp:'Marcellus',serif;--dw:400;--dt:0;--body:'Figtree',sans-serif;--ar:'Noto Naskh Arabic',serif;--ta:'Noto Sans Tamil',sans-serif">
+  <h2 id="i-h"><span class="letter">I</span> Marcellus and Figtree</h2>
+  <p class="tag">Carved like a foundation stone</p>
+  <p class="big" style="">Forty will stand.</p>
+  <p class="nums" style="">7:45 pm&ensp;37 / 40&ensp;₹3,000</p>
+  <p class="sar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+  <p class="sta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+  <p class="why">Marcellus is drawn from letters cut in stone, like the dedication slab at a masjid's gate. It is kept for names and big numbers only. Figtree is a clean, friendly sans for everything you read and tap.</p>
+  <dl><div><dt>Names and numbers</dt><dd>Marcellus</dd></div><div><dt>Interface</dt><dd>Figtree</dd></div><div><dt>Arabic</dt><dd>Noto Naskh Arabic</dd></div><div><dt>Tamil</dt><dd>Noto Sans Tamil</dd></div></dl>
+  <button type="button" class="pick" data-pick="i" aria-pressed="false">Choose Marcellus and Figtree</button>
+ </div>
+ 
+<div class="phone" style="--g:#f2f1ee;--c:#ffffff;--i:#1b1d1c;--m:#585b59;--a:#204b3e;--ai:#eef4f1;--b:#a58035;--s:#dadad5;--disp:'Marcellus',serif;--dw:400;--dt:0;--body:'Figtree',sans-serif;--ar:'Noto Naskh Arabic',serif;--ta:'Noto Sans Tamil',sans-serif">
+ <div class="scr">
+  <div class="top"><span class="brand">Mahalla</span><span class="sign">Sign in</span></div>
+  <div class="hero"><p class="h" style="">Janazah Radar</p><p class="sub">Funeral prayers near you, soonest first.</p>
+   <div class="stats"><p><b>2</b>active</p><p><b>37</b>attending</p><p><b>1</b>verified</p></div></div>
+  <div class="card">
+   <div class="row"><p class="time" style="">7:45 pm</p><span class="ok">Mosque verified</span></div>
+   <p class="when">Today, in 2 h 56 min</p>
+   <p class="ist" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+   <p class="name" style="">Abdul Kareem</p>
+   <p class="meta">Ukkadam Jamia Masjid, after Isha</p>
+   <p class="ta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+   <div class="seats"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+   <div class="row"><p class="meta"><b>37</b> of 40 standing</p><p class="meta">3 more for forty</p></div>
+   <button type="button" class="btn">I will attend</button>
+  </div>
+  <div class="card plan">
+   <div class="row"><p class="code" style="">#CBE-06</p><span class="part">Partly covered</span></div>
+   <p class="meta">Widow and three school-age children</p>
+   <div class="bar"><i style="width:43%"></i></div>
+   <p class="meta"><b>₹3,000</b> of ₹7,000 a month</p>
+  </div>
+ </div>
+</div>
+</section>
+<section class="dir" id="j" aria-labelledby="j-h">
+ <div class="spec" style="--i:#0f2420;--m:#4b5c58;--disp:'Cairo',sans-serif;--dw:700;--dt:-0.01em;--body:'Cairo',sans-serif;--ar:'Cairo',sans-serif;--ta:'Noto Sans Tamil',sans-serif">
+  <h2 id="j-h"><span class="letter">J</span> Cairo</h2>
+  <p class="tag">Modern Arabic signage</p>
+  <p class="big" style="">Forty will stand.</p>
+  <p class="nums" style="">7:45 pm&ensp;37 / 40&ensp;₹3,000</p>
+  <p class="sar" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+  <p class="sta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+  <p class="why">Cairo is a contemporary Arabic and Latin family built for screens and street signs. Bold for headings, regular for text, it feels current and confident, like a well-run community service rather than a memorial.</p>
+  <dl><div><dt>Display, interface and Arabic</dt><dd>Cairo</dd></div><div><dt>Tamil</dt><dd>Noto Sans Tamil</dd></div></dl>
+  <button type="button" class="pick" data-pick="j" aria-pressed="false">Choose Cairo</button>
+ </div>
+ 
+<div class="phone" style="--g:#f0f3f2;--c:#ffffff;--i:#0f2420;--m:#4b5c58;--a:#0f5446;--ai:#e9f5f1;--b:#b48a35;--s:#cddcd8;--disp:'Cairo',sans-serif;--dw:700;--dt:-0.01em;--body:'Cairo',sans-serif;--ar:'Cairo',sans-serif;--ta:'Noto Sans Tamil',sans-serif">
+ <div class="scr">
+  <div class="top"><span class="brand">Mahalla</span><span class="sign">Sign in</span></div>
+  <div class="hero"><p class="h" style="">Janazah Radar</p><p class="sub">Funeral prayers near you, soonest first.</p>
+   <div class="stats"><p><b>2</b>active</p><p><b>37</b>attending</p><p><b>1</b>verified</p></div></div>
+  <div class="card">
+   <div class="row"><p class="time" style="">7:45 pm</p><span class="ok">Mosque verified</span></div>
+   <p class="when">Today, in 2 h 56 min</p>
+   <p class="ist" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+   <p class="name" style="">Abdul Kareem</p>
+   <p class="meta">Ukkadam Jamia Masjid, after Isha</p>
+   <p class="ta" lang="ta" style="">ஜனாஸா தொழுகை, இன்று மாலை 7:45</p>
+   <div class="seats"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+   <div class="row"><p class="meta"><b>37</b> of 40 standing</p><p class="meta">3 more for forty</p></div>
+   <button type="button" class="btn">I will attend</button>
+  </div>
+  <div class="card plan">
+   <div class="row"><p class="code" style="">#CBE-06</p><span class="part">Partly covered</span></div>
+   <p class="meta">Widow and three school-age children</p>
+   <div class="bar"><i style="width:43%"></i></div>
+   <p class="meta"><b>₹3,000</b> of ₹7,000 a month</p>
+  </div>
+ </div>
+</div>
 </section></div>
 
 <footer class="wrap">
@@ -250,7 +480,7 @@ footer{padding:40px 0 80px;color:var(--muted);font-size:15px;border-top:1px soli
 <div class="choice" id="choice" role="status" aria-live="polite"><div class="wrap"><p id="choice-t"></p></div></div>
 <script>
 {
- const names={a:"A Instrument",b:"B Kufi",c:"C Anek",d:"D Gloock and Hind Madurai"};
+ const names={a:"A Instrument",b:"B Kufi",c:"C Anek",d:"D Gloock and Hind Madurai",e:"E Readex Pro",f:"F El Messiri and Catamaran",g:"G Amiri and Mukta Malar",h:"H Noto system",i:"I Marcellus and Figtree",j:"J Cairo"};
  const bar=document.getElementById('choice'),t=document.getElementById('choice-t');
  document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
   const on=b.getAttribute('aria-pressed')!=='true';
