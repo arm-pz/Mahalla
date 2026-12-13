@@ -152,8 +152,9 @@ export function RsvpButton({ j, className }: { j: Janazah; className?: string })
   });
   return (
     <Button
-      variant={j.viewerIsAttending ? "secondary" : "primary"}
+      variant={j.viewerIsAttending ? "done" : "primary"}
       className={className}
+      title={j.viewerIsAttending ? "Tap to cancel" : undefined}
       disabled={rsvp.isPending}
       onClick={(e) => {
         e.preventDefault();
@@ -165,7 +166,7 @@ export function RsvpButton({ j, className }: { j: Janazah; className?: string })
     >
       {j.viewerIsAttending ? (
         <>
-          <BadgeCheck size={17} className="text-emerald" /> I will attend
+          <BadgeCheck size={18} className="text-emerald" /> You're attending
         </>
       ) : (
         "I will attend"

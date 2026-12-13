@@ -37,19 +37,20 @@ export function Pill({ tone = "neutral", children, className, ...rest }: { tone?
   );
 }
 
-type BtnVariant = "primary" | "secondary" | "ghost" | "quiet";
+type BtnVariant = "primary" | "secondary" | "ghost" | "quiet" | "done";
 export function Button({ variant = "primary", className, children, ...rest }: { variant?: BtnVariant } & ButtonHTMLAttributes<HTMLButtonElement>) {
   const v: Record<BtnVariant, string> = {
-    primary: "bg-emerald text-canvas hover:opacity-95",
-    secondary: "bg-surface text-ink border border-line hover:bg-canvas",
+    primary: "btn-primary",
+    secondary: "btn-secondary",
     ghost: "text-emerald hover:bg-canvas",
-    quiet: "bg-canvas text-ink border border-line",
+    quiet: "bg-canvas text-ink border border-line hover:border-emerald",
+    done: "btn-done",
   };
   return (
     <button
       {...rest}
       className={cn(
-        "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold transition-[opacity,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100",
+        "btn inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-45",
         v[variant],
         className,
       )}
@@ -60,8 +61,8 @@ export function Button({ variant = "primary", className, children, ...rest }: { 
 }
 
 export const linkBtn = {
-  primary: "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald px-4 text-[15px] font-semibold text-canvas",
-  secondary: "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-[15px] font-semibold text-ink",
+  primary: "btn btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold",
+  secondary: "btn btn-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold",
 };
 
 export function Field({ label, hint, children, error }: { label: string; hint?: string; children: ReactNode; error?: string | null }) {

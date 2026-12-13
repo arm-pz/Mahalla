@@ -1,6 +1,7 @@
 import { Link, useParams } from "wouter";
+import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, BadgeCheck, Copy, Lock, MapPin, MessageCircle, Navigation, Share2 } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Check, Copy, Lock, MapPin, MessageCircle, Navigation, Share2 } from "lucide-react";
 import {
   useGetJanazah,
   useGetCarePlan,
@@ -46,6 +47,7 @@ function CarePlanStrip({ planId }: { planId: string }) {
 export default function JanazahDetailPage() {
   const { id } = useParams<{ id: string }>();
   const qc = useQueryClient();
+  const [copied, setCopied] = useState(false);
   const { toast } = useToast();
   const { user, isZoneRep } = useSession();
   const requireAuth = useRequireAuth();
@@ -89,7 +91,7 @@ export default function JanazahDetailPage() {
       try { await navigator.share({ title: `Janazah prayer for ${j.deceasedName}`, text: noticeText, url: shareUrl }); } catch { /* closed the share sheet */ }
       return;
     }
-    try { await navigator.clipboard.writeText(msg); toast({ title: "Notice copied. Paste it into any chat or group." }); }
+    try { await navigator.clipboard.writeText(msg); setCopied(true); setTimeout(() => setCopied(false), 2200); toast({ title: "Notice copied. Paste it into any chat or group." }); }
     catch { toast({ title: "Copy this link to share the notice", description: shareUrl }); }
   };
   const confirmDisabled = j.viewerIsCreator || j.viewerHasConfirmed || confirm.isPending;
@@ -125,7 +127,7 @@ export default function JanazahDetailPage() {
             <MessageCircle size={16} /> WhatsApp
           </a>
           <button type="button" onClick={shareNotice} className={`${linkBtn.secondary} col-span-2`} data-testid="button-share">
-            {canShare ? <><Share2 size={16} /> Share notice</> : <><Copy size={16} /> Copy notice</>}
+            {canShare ? <><Share2 size={16} /> Share notice</> : copied ? <><Check size={16} /> Copied</> : <><Copy size={16} /> Copy notice</>}
           </button>
         </div>
         <Divider />
