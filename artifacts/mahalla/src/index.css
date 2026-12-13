@@ -174,6 +174,23 @@
   .tamil { font-family: 'Noto Sans Tamil', var(--app-font-sans); line-height: 1.6; }
   .arabic { font-family: 'Noto Naskh Arabic', 'Amiri', serif; direction: rtl; line-height: 2.1; }
   :focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+  button:not(:disabled), [role="button"], summary, label[for] { cursor: pointer; }
+
+  /* Buttons: one shared feel. Colour answers the hover, a small press answers the tap. */
+  .btn { position: relative; isolation: isolate; overflow: hidden; -webkit-user-select: none; user-select: none;
+    transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, box-shadow .18s ease-out, transform .16s cubic-bezier(.2,.8,.2,1); }
+  .btn svg { transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  .btn-primary { background: var(--brand-primary); color: var(--bg-canvas); box-shadow: inset 0 1px 0 oklch(1 0 0 / .14), 0 1px 0 oklch(0.25 0.06 158 / .5); }
+  .btn-secondary { background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-subtle); box-shadow: 0 1px 0 oklch(0.2 0.02 155 / .06); }
+  .btn-done { background: var(--ok-bg); color: var(--brand-primary); border: 2px solid var(--brand-primary); }
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) { background: color-mix(in oklch, var(--brand-primary) 86%, black); box-shadow: inset 0 1px 0 oklch(1 0 0 / .14), 0 6px 16px -8px oklch(0.3 0.08 158 / .7); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); background: color-mix(in srgb, var(--ok-bg) 45%, var(--bg-surface)); }
+    .btn-done:hover:not(:disabled) { background: color-mix(in srgb, var(--ok-bg) 70%, var(--bg-surface)); }
+    .btn:hover:not(:disabled) svg { transform: translateY(-1px) scale(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .btn svg { transition: background-color .18s, border-color .18s, color .18s; } .btn:active:not(:disabled) { transform: none; } }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .rise { animation: rise .4s ease-out both; }
   @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
