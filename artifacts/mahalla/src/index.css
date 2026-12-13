@@ -156,6 +156,13 @@
     @apply border-border;
   }
 
+  /* The radar hero bleeds to 100vw, which counts the vertical scrollbar on
+     desktop and made the page scroll sideways. Clip that sliver instead. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply font-sans antialiased;
     background: var(--bg-canvas);
