@@ -1,6 +1,6 @@
 import { Link, useParams } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, BadgeCheck, Lock, MapPin, Navigation, Share2 } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Copy, Lock, MapPin, MessageCircle, Navigation, Share2 } from "lucide-react";
 import {
   useGetJanazah,
   useGetCarePlan,
@@ -81,7 +81,17 @@ export default function JanazahDetailPage() {
 
   const j = q.data;
   const shareUrl = absoluteUrl(`/janazah/${j.id}`);
-  const msg = `Janazah prayer for ${j.deceasedName}\n${j.mosqueName}, ${j.locality}\n${salahLabel(j)} · ${dayLabel(j.prayerTimeIso)} ${clockTime(j.prayerTimeIso)}\n${shareUrl}`;
+  const noticeText = `Janazah prayer for ${j.deceasedName}\n${j.mosqueName}, ${j.locality}\n${salahLabel(j)} · ${dayLabel(j.prayerTimeIso)} ${clockTime(j.prayerTimeIso)}`;
+  const msg = `${noticeText}\n${shareUrl}`;
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const shareNotice = async () => {
+    if (canShare) {
+      try { await navigator.share({ title: `Janazah prayer for ${j.deceasedName}`, text: noticeText, url: shareUrl }); } catch { /* closed the share sheet */ }
+      return;
+    }
+    try { await navigator.clipboard.writeText(msg); toast({ title: "Notice copied. Paste it into any chat or group." }); }
+    catch { toast({ title: "Copy this link to share the notice", description: shareUrl }); }
+  };
   const confirmDisabled = j.viewerIsCreator || j.viewerHasConfirmed || confirm.isPending;
 
   return (
@@ -112,8 +122,11 @@ export default function JanazahDetailPage() {
             <Navigation size={16} /> Directions
           </a>
           <a href={`https://wa.me/?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer" className={linkBtn.secondary} data-testid="link-whatsapp">
-            <Share2 size={16} /> WhatsApp
+            <MessageCircle size={16} /> WhatsApp
           </a>
+          <button type="button" onClick={shareNotice} className={`${linkBtn.secondary} col-span-2`} data-testid="button-share">
+            {canShare ? <><Share2 size={16} /> Share notice</> : <><Copy size={16} /> Copy notice</>}
+          </button>
         </div>
         <Divider />
         <QuorumBar count={j.attendingCount} />
