@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalla · The walk</title>
+<meta name="claude:search" content="A scroll-driven design direction for the Mahalla Janazah app: a parallax Coimbatore skyline under the Western Ghats moves from dawn to dusk while a phone walks through one day, from a notice being posted to forty people standing in prayer. Shows phone screens and the colour, type and motion system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--sel);color:var(--sel-ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font:var(--display-weight,400) clamp(44px,7vw,88px)/.98 var(--display);letter-spacing:-.02em;margin:0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin:20px 0 0;color:var(--muted)}
+.decisions{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;max-width:44ch}
+.decisions li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.decisions svg{margin-top:4px}
+.replay{margin-top:28px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--btn-r,10px);border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.replay:active{transform:scale(.97)}
+.stage{position:relative;min-height:clamp(320px,42vw,520px);border-radius:var(--stage-r,24px);overflow:hidden;background:var(--stage)}
+.phones{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);justify-content:center;align-items:flex-start}
+.phone{width:min(360px,100%);flex:0 1 360px}
+.device{border-radius:44px;padding:10px;background:var(--device,#0d0f0e);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{display:flex;flex-direction:column;height:720px;border-radius:34px;overflow:hidden;overflow-y:auto;background:var(--screen);color:var(--screen-ink);position:relative;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.phone figcaption{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+.phone figcaption b{color:var(--ink);font-weight:600}
+h2{font:var(--display-weight,400) clamp(30px,3.6vw,46px)/1.05 var(--display);letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;padding:64px 12px 12px;font-size:13px;line-height:1.3}
+.sw b{display:block;font-size:14px}
+.spec{font-family:var(--display);font-size:clamp(34px,4vw,56px);line-height:1;margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td code{font-size:13px}
+.ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.ship li{background:var(--panel);border-radius:18px;padding:20px}
+.ship b{display:block;font-size:17px;margin-bottom:4px}
+.ship code{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+:root{--bg:#f4efe7;--ink:#1f2a26;--muted:#4c5751;--accent:#0f5132;--accent-ink:#f4efe7;--sel:#2d423b;--sel-ink:#fff;--focus:#0f5132;--display:"Young Serif",Georgia,serif;--body:"Inter Tight",system-ui,sans-serif;--stage:#e8ddd0;--screen:#f4efe7;--screen-ink:#1f2a26;--rule:#d8cfc2;--panel:#ebe3d7;--phones-bg:#e8ddd0}
+.ly{position:absolute;left:-5%;width:110%;bottom:0;height:70%}
+.far path{fill:#a9bbb5}.mid path{fill:#6f8f86}.town path,.town .palm path{fill:#2d423b;stroke:#2d423b}.town .palm path{stroke-width:4;fill:none;stroke-linecap:round}.street path{fill:#1c2a25}
+.hstage{position:absolute;inset:0}.hstage .sky,.walk .sky{position:absolute;inset:0;background:#e8ddd0}
+.hcap{position:absolute;left:20px;top:16px;margin:0;font-size:14px;color:#2d423b}
+.walk{position:relative;background:#e8ddd0;overflow:hidden}
+.walk .ly{height:60%}
+.wwrap{position:relative;max-width:1240px;margin:0 auto;padding:48px max(5vw,16px) 220px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.caps{display:grid;gap:28px}
+.cap h3{font:400 clamp(28px,3.4vw,44px)/1.05 'Young Serif',serif;margin:4px 0 8px;color:#1f2a26}.cap p{margin:0;max-width:40ch;color:#2d423b}.cap .tm{font:600 15px 'Inter Tight',sans-serif;color:#0f5132}
+.mini{border-radius:36px;background:#0d0f0e;padding:8px;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.mscreen{position:relative;border-radius:29px;background:#f4efe7;min-height:340px;padding:22px 18px;overflow:hidden;display:grid}
+.ms{grid-area:1/1;display:flex;flex-direction:column;gap:10px}
+.walk:not(.live) .ms:not(:first-child){display:none}
+.walk.live{height:100vh;min-height:620px}
+.walk.live .wwrap{height:100%;padding-block:clamp(24px,6vh,64px) 0;align-items:center}
+.walk.live .caps{display:grid}.walk.live .cap{grid-area:1/1}
+.walk.live .cap,.walk.live .ms{opacity:0}
+.walk.live .caps{align-self:start;margin-top:clamp(16px,8vh,96px)}.walk.live .mini{align-self:start;margin-top:clamp(16px,8vh,96px)}.walk .mscreen{min-height:0}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;width:100%;background:#f4efe7;transform-origin:left;transform:scaleX(0)}
+.walk:not(.live) .prog{display:none}
+@media(max-width:760px){.wwrap{grid-template-columns:minmax(0,1fr)}.mini{max-width:300px}.walk.live .wwrap{align-content:start;gap:18px}.walk.live .mscreen{min-height:300px}}
+.k{margin:0;font:400 24px/1.1 'Young Serif',serif}.m{margin:0;font-size:13.5px;color:#4c5751}.m b{color:#1f2a26}
+.f{display:grid;background:#fff;border-radius:12px;padding:8px 12px}.f span{font-size:11.5px;color:#4c5751}.f b{font-weight:600;font-size:14.5px}
+.ok{display:flex;gap:6px;align-items:center;margin:0;color:#14532d;font-weight:600;font-size:14px}
+.push{background:#fff;border-radius:16px;padding:12px}.push p{margin:2px 0}
+.b{min-height:44px;border:0;border-radius:12px;background:#0f5132;color:#f4efe7;font-weight:600;font-size:15px;cursor:pointer;transition:transform 160ms var(--ease-out);width:100%}.b:active{transform:scale(.97)}
+.walkers{position:relative;height:18px;border-bottom:1.5px dashed #6f8f86}.walkers i{position:absolute;bottom:4px;width:8px;height:8px;border-radius:50%;background:#2d423b}.walkers.big{height:26px;margin:18px 0 8px}
+.sf{width:100%}.sf g{fill:#0f5132}
+.band2{position:relative;height:190px;background:#e8ddd0;overflow:hidden}.band2 .ly{height:80%}.b2t{position:absolute;left:18px;top:16px;margin:0;font-size:13px;color:#2d423b}.b2t b{display:block;font:400 26px/1.1 'Young Serif',serif;color:#1f2a26;margin-top:4px}
+.list{padding:14px;display:grid;gap:12px}.c{background:#fff;border-radius:18px;padding:14px;display:grid;gap:4px}.c h3{margin:2px 0;font:400 21px/1.15 'Young Serif',serif}.tm2{margin:0;font-weight:600;color:#0f5132;font-size:13.5px}.c .b{margin-top:8px}
+.hd2{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;padding:18px 16px 6px;text-align:center}.hd2 a{color:#0f5132;text-decoration:none;text-align:left;font-size:14px}
+.form{padding:10px 16px 20px;display:grid;gap:12px}.form label{display:grid;gap:4px;font-size:12.5px;color:#4c5751}.form input{min-height:46px;border-radius:12px;border:1px solid #d8cfc2;background:#fff;padding:0 12px;font:500 16px 'Inter Tight',sans-serif;color:#1f2a26}
+.ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.tabbar{margin-top:auto;flex:none;position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #e3dccf}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 12px;font-size:11.5px;font-weight:600;color:#4c5751;text-decoration:none}.tabbar a.on{color:#0f5132}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--hero-bg,var(--bg));color:var(--hero-ink,var(--ink))">
+<div class="wrap hero">
+<div>
+<h1>The walk</h1>
+<p class="lead">One day in the mahalla, told by scrolling. The city under the Ghats moves from dawn to dusk while the phone walks from the first notice to the last row of the saff.</p>
+<ul class="decisions"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Five parallax layers: Ghats, hills, minarets and palms, the street.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The sky is the clock: scroll moves it from Fajr haze to Maghrib dusk.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Each step shows the real screen that does the job at that hour.</span></li></ul>
+<button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay the motion</button>
+</div>
+<div class="stage" id="stage"><div class="hstage"><div class="sky"></div><svg class="ly far" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 L120 170 L230 205 L360 120 L470 170 L590 95 L720 160 L850 110 L980 175 L1110 100 L1250 165 L1380 125 L1500 170 L1600 140 V400 H0Z"/></svg><svg class="ly mid" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 280 C160 230 260 250 380 215 C520 175 640 245 780 220 C930 192 1040 250 1180 225 C1330 198 1450 245 1600 230 V400 H0Z"/></svg><svg class="ly town" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 330 H170 V300 H230 V318 H300 V290 H360 V315 H470 V296 H520 V250 h8 v-20 l4 -14 l4 14 v20 h8 V296 H600 V320 H660 V282 a46 46 0 0 1 92 0 V320 H790 V300 H860 V318 H930 V292 H990 V314 H1100 V286 H1150 V246 h8 v-18 l4 -12 l4 12 v18 h8 V286 H1240 V310 H1330 V296 H1400 V320 H1600 V400 H0Z"/><g class="palm"><path d="M90 330 q6 -40 2 -78" stroke-width="5" fill="none"/><path d="M92 252 q-30 -2 -44 14 M92 252 q-24 -18 -44 -16 M92 252 q24 -16 44 -10 M92 252 q28 0 40 18 M92 252 q2 -24 14 -32"/></g><g class="palm"><path d="M1480 330 q-6 -44 0 -84" stroke-width="5" fill="none"/><path d="M1480 246 q-30 -2 -44 14 M1480 246 q-24 -18 -44 -16 M1480 246 q24 -16 44 -10 M1480 246 q28 0 40 18 M1480 246 q2 -24 14 -32"/></g></svg><svg class="ly street" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 352 C400 340 1200 340 1600 352 V400 H0Z"/></svg><p class="hcap">Scroll down to walk through the day</p></div></div>
+</div>
+</header>
+
+<section class="walk" id="walk" aria-label="A day in the mahalla">
+<div class="sky"></div><svg class="ly far" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 L120 170 L230 205 L360 120 L470 170 L590 95 L720 160 L850 110 L980 175 L1110 100 L1250 165 L1380 125 L1500 170 L1600 140 V400 H0Z"/></svg><svg class="ly mid" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 280 C160 230 260 250 380 215 C520 175 640 245 780 220 C930 192 1040 250 1180 225 C1330 198 1450 245 1600 230 V400 H0Z"/></svg><svg class="ly town" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 330 H170 V300 H230 V318 H300 V290 H360 V315 H470 V296 H520 V250 h8 v-20 l4 -14 l4 14 v20 h8 V296 H600 V320 H660 V282 a46 46 0 0 1 92 0 V320 H790 V300 H860 V318 H930 V292 H990 V314 H1100 V286 H1150 V246 h8 v-18 l4 -12 l4 12 v18 h8 V286 H1240 V310 H1330 V296 H1400 V320 H1600 V400 H0Z"/><g class="palm"><path d="M90 330 q6 -40 2 -78" stroke-width="5" fill="none"/><path d="M92 252 q-30 -2 -44 14 M92 252 q-24 -18 -44 -16 M92 252 q24 -16 44 -10 M92 252 q28 0 40 18 M92 252 q2 -24 14 -32"/></g><g class="palm"><path d="M1480 330 q-6 -44 0 -84" stroke-width="5" fill="none"/><path d="M1480 246 q-30 -2 -44 14 M1480 246 q-24 -18 -44 -16 M1480 246 q24 -16 44 -10 M1480 246 q28 0 40 18 M1480 246 q2 -24 14 -32"/></g></svg><svg class="ly street" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 352 C400 340 1200 340 1600 352 V400 H0Z"/></svg>
+<div class="wwrap">
+<div class="caps"><div class="cap" data-i="0"><p class="tm">5:40 am</p><h3>A neighbour posts the notice</h3><p>Name, masjid and prayer time. Thirty seconds, no account needed to read it.</p></div><div class="cap" data-i="1"><p class="tm">6:05 am</p><h3>The mosque verifies it</h3><p>Two neighbours confirm, then the masjid's own rep marks it verified.</p></div><div class="cap" data-i="2"><p class="tm">4:00 pm</p><h3>The mahalla is told</h3><p>Everyone within 2 km gets one quiet alert. No alerts between Isha and Fajr.</p></div><div class="cap" data-i="3"><p class="tm">6:10 pm</p><h3>Neighbours walk together</h3><p>Leave-by times and who's already on the way, from three streets over.</p></div><div class="cap" data-i="4"><p class="tm">6:30 pm</p><h3>Forty stand. The family is not alone.</h3><p>The saff fills behind the imam; the care plan opens for the household.</p></div></div>
+<div class="mini"><div class="mscreen"><div class="ms" data-i="0"><p class="k">Post a notice</p><div class="f"><span>Name of the deceased</span><b>Abdul Kareem (demo)</b></div><div class="f"><span>Masjid</span><b>Ukkadam Jamia Masjid</b></div><div class="f"><span>Prayer</span><b>After Maghrib · 6:30 pm</b></div><button class="b" type="button">Post notice</button></div><div class="ms" data-i="1"><p class="k">Abdul Kareem (demo)</p><p class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Confirmed by 2 neighbours</p><p class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Verified by Ukkadam Jamia Masjid</p><p class="m">The notice is now trusted across the mahalla.</p></div><div class="ms" data-i="2"><div class="push"><p class="m">MAHALLA · now</p><p><b>Janazah 0.8 km away</b></p><p class="m">6:30 pm after Maghrib, Ukkadam Jamia Masjid</p></div><button class="b" type="button">I will attend</button></div><div class="ms" data-i="3"><p class="k">Leave by 6:15 pm</p><p class="m">11 min walk · 0.8 km</p><div class="walkers"><i style="left:6%"></i><i style="left:16%"></i><i style="left:26%"></i><i style="left:36%"></i><i style="left:46%"></i><i style="left:56%"></i><i style="left:66%"></i><i style="left:76%"></i><i style="left:86%"></i></div><p class="m">23 neighbours on their way</p></div><div class="ms" data-i="4"><p class="k">40 standing</p><svg viewBox="0 0 200 30" class="sf" aria-hidden="true"><g transform="translate(5 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(15 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(25 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(35 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(45 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(55 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(65 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(75 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(85 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(95 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(105 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(115 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(125 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(135 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(145 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(155 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(165 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(175 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(185 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(195 1)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(5 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(15 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(25 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(35 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(45 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(55 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(65 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(75 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(85 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(95 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(105 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(115 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(125 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(135 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(145 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(155 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(165 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(175 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(185 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g><g transform="translate(195 15)"><circle cx="0" cy="2.2" r="2"/><path d="M-3 11.5v-4.2a3 3 0 0 1 6 0v4.2z"/></g></svg><p class="m">Care plan #CBE-06 is open for the family.</p></div></div></div>
+</div>
+<div class="prog" aria-hidden="true"><i></i></div>
+</section>
+<section class="band" style="background:var(--phones-bg,var(--bg))">
+<div class="wrap">
+<h2>The screens along the way</h2>
+<p class="sub">Outside the story, the app keeps the skyline as a quiet header band and puts the leave-by time first.</p>
+<div class="phones">
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="band2"><svg class="ly far" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 L120 170 L230 205 L360 120 L470 170 L590 95 L720 160 L850 110 L980 175 L1110 100 L1250 165 L1380 125 L1500 170 L1600 140 V400 H0Z"/></svg><svg class="ly mid" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 280 C160 230 260 250 380 215 C520 175 640 245 780 220 C930 192 1040 250 1180 225 C1330 198 1450 245 1600 230 V400 H0Z"/></svg><svg class="ly town" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 330 H170 V300 H230 V318 H300 V290 H360 V315 H470 V296 H520 V250 h8 v-20 l4 -14 l4 14 v20 h8 V296 H600 V320 H660 V282 a46 46 0 0 1 92 0 V320 H790 V300 H860 V318 H930 V292 H990 V314 H1100 V286 H1150 V246 h8 v-18 l4 -12 l4 12 v18 h8 V286 H1240 V310 H1330 V296 H1400 V320 H1600 V400 H0Z"/><g class="palm"><path d="M90 330 q6 -40 2 -78" stroke-width="5" fill="none"/><path d="M92 252 q-30 -2 -44 14 M92 252 q-24 -18 -44 -16 M92 252 q24 -16 44 -10 M92 252 q28 0 40 18 M92 252 q2 -24 14 -32"/></g><g class="palm"><path d="M1480 330 q-6 -44 0 -84" stroke-width="5" fill="none"/><path d="M1480 246 q-30 -2 -44 14 M1480 246 q-24 -18 -44 -16 M1480 246 q24 -16 44 -10 M1480 246 q28 0 40 18 M1480 246 q2 -24 14 -32"/></g></svg><p class="b2t">Ukkadam<br><b>2 prayers today</b></p></div>
+<div class="list"><article class="c"><p class="tm2">6:30 pm · After Maghrib</p><h3>Abdul Kareem (demo)</h3><p class="m">Ukkadam Jamia Masjid · 0.8 km</p><p class="m"><b>37</b> attending · verified</p><button class="b" type="button">I will attend</button></article><article class="c"><p class="tm2">9:30 pm · After Isha</p><h3>Fathima Beevi (demo)</h3><p class="m">Karumbukadai Masjid · 2.4 km</p><p class="m"><b>0</b> attending · reported 1 of 2</p><button class="b" type="button">I will attend</button></article></div><nav class="tabbar" aria-label="Primary"><a href="#" class="on" aria-current="page" onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Janazah</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.9l-4.2 3.9"/><path d="m2 15 6 6"/></svg><span>Care & Fitr</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Ledger</span></a></nav></div></div><figcaption><b>Today.</b> The skyline header shifts with the hour.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd2"><a href="#" onclick="return false">Cancel</a><b>Post a notice</b><span></span></div>
+<div class="form"><label>Name of the deceased<input value="Abdul Kareem (demo)" readonly></label><label>Masjid<input value="Ukkadam Jamia Masjid" readonly></label><label>Prayer<input value="After Maghrib · 6:30 pm" readonly></label><label>Burial<input value="Ukkadam Kabarstan" readonly></label>
+<p class="m">Two neighbours must confirm before it reaches everyone. Post only what you know to be true.</p><button class="b" type="button">Post notice</button></div></div></div><figcaption><b>Post.</b> Four facts; trust is earned before it spreads.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd2"><a href="#" onclick="return false">← Notice</a><b>Walk together</b><span></span></div>
+<div class="form"><p class="tm2" style="font-size:40px;margin:0">6:15 pm</p><p class="m">Leave by · 11 min walk to Ukkadam Jamia Masjid</p>
+<div class="walkers big"><i style="left:4%"></i><i style="left:12%"></i><i style="left:20%"></i><i style="left:28%"></i><i style="left:36%"></i><i style="left:44%"></i><i style="left:52%"></i><i style="left:60%"></i><i style="left:68%"></i><i style="left:76%"></i><i style="left:84%"></i><i style="left:92%"></i></div>
+<ul class="ul"><li>23 neighbours on their way</li><li>Wudu area opens at 6:00 pm</li><li>Men's entrance, Big Bazaar Street side</li></ul><button class="b" type="button">I'm leaving now</button></div></div></div><figcaption><b>Walk together.</b> Leave-by time first, then who's on the way.</figcaption></figure>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Sample data, based on the app's demo notices and plans.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--sys-bg,var(--bg))">
+<div class="wrap">
+<h2>The system</h2>
+<p class="sub">Monsoon greens from the Ghats, paler with distance, and a sky that is the only thing allowed to change colour.</p>
+<div class="sys">
+<div><h3 style="margin:0 0 14px;font-size:18px">Colour</h3><div class="sw"><div style="background:#e8ddd0;color:#1f2a26"><b>Haze</b>#e8ddd0<br>dawn sky, ground</div><div style="background:#a9bbb5;color:#1f2a26"><b>Far Ghats</b>#a9bbb5<br>far layer</div><div style="background:#6f8f86;color:#f4efe7"><b>Hills</b>#6f8f86<br>mid layer</div><div style="background:#2d423b;color:#f4efe7"><b>Town</b>#2d423b<br>skyline, ink</div><div style="background:#3b2f3f;color:#f4efe7"><b>Dusk</b>#3b2f3f<br>Maghrib sky</div><div style="background:#0f5132;color:#f4efe7"><b>Emerald</b>#0f5132<br>the action</div></div></div>
+<div><h3 style="margin:0 0 14px;font-size:18px">Type</h3><p class="spec" style="font-family:'Young Serif',serif">Forty stand.</p><p class="note">Young Serif for the story's headlines: sturdy, warm, made for large sizes.</p><p style="font:600 22px/1.2 'Inter Tight',sans-serif;margin:18px 0 4px">Leave by 6:15 pm · 11 min walk</p><p class="note">Inter Tight for the interface, tight enough for times and counts on a phone.</p></div>
+</div>
+<h3 style="margin:48px 0 14px;font-size:18px">Motion</h3>
+<div class="tbl"><table><thead><tr><th>Moment</th><th>What moves</th><th>Timing</th><th>Why</th></tr></thead><tbody><tr><td>Scroll the story</td><td>Layers move at 0.15×, 0.35×, 0.6×, 1×</td><td><code>scrubbed, 1 s smoothing</code></td><td>Depth without a 3D engine</td></tr><tr><td>Hour passes</td><td>Sky colour from haze to dusk</td><td><code>scrubbed with the scroll</code></td><td>The clock is the landscape</td></tr><tr><td>Step changes</td><td>Caption and screen crossfade, 12 px rise</td><td><code>0.3 of a step, ease-out</code></td><td>One thing changes at a time</td></tr><tr><td>Reduced motion</td><td>Story becomes a plain list of five steps</td><td><code>none</code></td><td>Nothing hidden behind scroll</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--ship-bg,var(--bg))">
+<div class="wrap">
+<h2>What shipping it takes</h2>
+<p class="sub">A landing-and-onboarding story for judges and first-time visitors; the app screens change little.</p>
+<ul class="ship"><li><b>Story page</b>Scroll story as the public landing page at /about.<br><code>new pages/story.tsx · gsap ScrollTrigger</code></li><li><b>Skyline header</b>Small skyline band on the Radar, tinted by hour.<br><code>radar-hero.tsx</code></li><li><b>Walk together</b>Leave-by time and walkers count on the notice.<br><code>janazah-detail.tsx · api rsvp timestamps</code></li></ul>
+<p class="note" style="margin-top:32px">Direction 6 of 9 for Mahalla · built with GSAP 3.12 and ScrollTrigger · motion turns off when the device asks for reduced motion.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+const skies=['#e8ddd0','#f1e2cf','#d9e3dd','#e9c9a6','#3b2f3f'];
+// Hero: gentle pointer parallax on the layers.
+const hs=$('.hstage');if(!reduce&&hs){const ls=['.far','.mid','.town','.street'].map((c,i)=>({el:hs.querySelector(c),k:[6,12,20,30][i]}));const qs=ls.map(l=>gsap.quickTo(l.el,'x',{duration:.8,ease:'power3.out'}));hs.parentElement.addEventListener('pointermove',e=>{const r=hs.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;ls.forEach((l,i)=>qs[i](-dx*l.k))})}
+const walk=$('#walk');
+function build(){
+ if(reduce||!window.ScrollTrigger)return null;
+ walk.classList.add('live');
+ const caps=$$('.cap',walk),ms=$$('.ms',walk),n=caps.length;
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:walk,pin:true,start:'top top',end:'+='+(n*90)+'%',scrub:1}});
+ tl.fromTo(walk.querySelector('.far'),{yPercent:6},{yPercent:0,duration:n},0).fromTo(walk.querySelector('.mid'),{yPercent:14},{yPercent:0,duration:n},0).fromTo(walk.querySelector('.town'),{yPercent:24,xPercent:0},{yPercent:0,xPercent:-3,duration:n},0).fromTo(walk.querySelector('.street'),{yPercent:34},{yPercent:0,duration:n},0).to(walk.querySelector('.prog i'),{scaleX:1,duration:n},0);
+ skies.forEach((c,i)=>i&&tl.to(walk.querySelector('.sky'),{backgroundColor:c,duration:1},i-1));
+ tl.to(walk.querySelectorAll('.cap h3,.cap p:not(.tm)'),{color:'#1f2a26',duration:.01},0).to(walk.querySelectorAll('.cap .tm'),{color:'#0f5132',duration:.01},0);
+ tl.to(walk.querySelectorAll('.cap h3,.cap p:not(.tm)'),{color:'#f4efe7',duration:.3},n-1.2).to(walk.querySelectorAll('.cap .tm'),{color:'#e9c9a6',duration:.3},n-1.2);
+ caps.forEach((c,i)=>{const s=ms[i];tl.fromTo([c,s],{opacity:0,y:12},{opacity:1,y:0,duration:.3,ease:'power2.out'},i===0?0:i-.15);if(i<n-1)tl.to([c,s],{opacity:0,y:-12,duration:.3,ease:'power2.in'},i+.7)});
+ return tl;
+}
+const tl=build();
+function play(){if(reduce)return;gsap.fromTo('.hstage .ly',{yPercent:8},{yPercent:0,duration:1.2,ease:'power3.out',stagger:.08})}
+play();$('#replay').addEventListener('click',()=>{play();walk.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+}
+</script>
+</body>
+</html>
