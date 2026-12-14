@@ -25,19 +25,22 @@ sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE:-1}/" "$GRADLE"
 sed -i -E "s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME:-1.0}\"/" "$GRADLE"
 
 # 4. Launcher icon and splash from the web app's icon, in place of Capacitor's.
-if command -v convert >/dev/null; then
+if command -v magick >/dev/null; then IM="magick"; IDF="magick identify"
+elif command -v convert >/dev/null; then IM="convert"; IDF="identify"
+else IM=""; fi
+if [ -n "$IM" ]; then
   RES=android/app/src/main/res
   rm -rf "$RES/mipmap-anydpi-v26"
   for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
     d=${pair%%:*}; s=${pair##*:}
     for f in ic_launcher.png ic_launcher_round.png; do
-      [ -f "$RES/mipmap-$d/$f" ] && convert "$ICON" -resize "${s}x${s}" "$RES/mipmap-$d/$f"
+      [ -f "$RES/mipmap-$d/$f" ] && $IM "$ICON" -resize "${s}x${s}" "$RES/mipmap-$d/$f"
     done
   done
   find "$RES" -name splash.png | while read -r f; do
-    wh=$(identify -format '%w %h' "$f"); w=${wh% *}; h=${wh#* }
+    wh=$($IDF -format '%w %h' "$f"); w=${wh% *}; h=${wh#* }
     m=$(( (w < h ? w : h) / 3 ))
-    convert -size "${w}x${h}" "xc:$BG" \( "$ICON" -resize "${m}x${m}" \) -gravity center -composite "$f"
+    $IM -size "${w}x${h}" "xc:$BG" \( "$ICON" -resize "${m}x${m}" \) -gravity center -composite "$f"
   done
 else
   echo "ImageMagick not found: keeping Capacitor's default icon and splash." >&2

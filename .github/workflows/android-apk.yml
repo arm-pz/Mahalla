@@ -42,7 +42,7 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -52,6 +52,9 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm --filter @workspace/mahalla run build:artifact
+
+      - name: Install ImageMagick (for the app icon and splash)
+        run: command -v magick || command -v convert || (sudo apt-get update -q && sudo apt-get install -yq imagemagick)
 
       - name: Make the Android project
         working-directory: android-app
