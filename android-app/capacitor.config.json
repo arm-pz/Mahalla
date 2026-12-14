@@ -1,0 +1,8 @@
+{
+  "appId": "site.saff.mahalla",
+  "appName": "Mahalla",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FAF9F5"
+  }
+}
