@@ -1,0 +1,13 @@
+{
+  "name": "mahalla-android",
+  "private": true,
+  "description": "Wraps the Mahalla demo build (artifacts/mahalla, build:artifact) in a Capacitor Android shell. Kept outside the pnpm workspace on purpose.",
+  "scripts": {
+    "prepare-android": "bash prepare.sh"
+  },
+  "devDependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  }
+}
