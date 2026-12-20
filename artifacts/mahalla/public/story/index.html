@@ -141,6 +141,23 @@ p{margin:0}
 .close nav a{min-height:44px;display:inline-flex;align-items:center}
 .close .credit{margin-top:8px;font-size:14px;color:var(--on-deep-muted)}
 
+/* Voiceover */
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.listen{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 17px var(--sans);cursor:pointer;transition:transform 160ms var(--ease),background-color .2s}
+.listen:hover{background:#e6ebe6}
+.listen:active{transform:scale(.97)}
+.listen svg,.vo button svg{width:18px;height:18px;flex:none}
+.listen .len{font-weight:400;color:var(--muted)}
+.vo{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:8;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:999px;background:var(--ink);color:var(--lime);box-shadow:0 18px 40px -20px rgba(16,39,31,.6);transform:translate(-50%,0);transition:transform 260ms var(--ease),opacity 200ms}
+.vo[hidden]{display:flex;opacity:0;pointer-events:none;transform:translate(-50%,140%)}
+.vo button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;cursor:pointer;flex:none}
+.vo .pp{background:var(--brass);color:var(--brass-ink)}
+.vo .x{background:transparent;color:var(--on-deep-muted)}
+.vo .lbl{font-size:14px;white-space:nowrap}
+.vo input{flex:1;min-width:0;accent-color:var(--brass);height:44px;margin:0;cursor:pointer}
+.vo time{font:500 14px var(--sans);font-variant-numeric:tabular-nums;color:var(--on-deep-muted);min-width:4.6ch;text-align:right}
+@media (max-width:520px){.vo .lbl{display:none}}
+
 @media (max-width:900px){
   .hero,.saff-in,.care,.never{grid-template-columns:minmax(0,1fr)}
   .notice{justify-self:start;transform:rotate(-1deg);max-width:400px}
@@ -175,7 +192,13 @@ p{margin:0}
   <div>
     <h1 id="h1">The family will not be alone.</h1>
     <p class="lead">When a neighbour dies in Coimbatore, Mahalla brings the street to the janazah, then keeps a year of quiet care going for the family left behind.</p>
-    <a class="btn" href="/app/">Open the live demo</a>
+    <div class="ctas">
+      <a class="btn" href="/app/">Open the live demo</a>
+      <button class="listen" type="button" id="listen" aria-controls="vo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        Listen to the story <span class="len">2 min</span>
+      </button>
+    </div>
     <p class="fine">Families and donors in the demo are sample data. The flow is real.</p>
   </div>
   <article class="notice" aria-label="A sample janazah notice, verified by the masjid">
@@ -284,6 +307,43 @@ p{margin:0}
 </section>
 </main>
 
+<div class="vo" id="vo" role="region" aria-label="Story voiceover" hidden>
+  <button class="pp" type="button" id="vo-pp" aria-label="Pause the story">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor" style="display:none"/></svg>
+  </button>
+  <span class="lbl">The story of Mahalla</span>
+  <input type="range" id="vo-seek" min="0" max="1000" value="0" step="1" aria-label="Position in the story">
+  <time id="vo-t">0:00</time>
+  <button class="x" type="button" id="vo-x" aria-label="Stop and close the player">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <audio id="vo-audio" src="audio/mahalla-voiceover.mp3" preload="none"></audio>
+</div>
+
+<script>
+// The voiceover: plays only when asked, from the hero button.
+{
+  const a = document.getElementById('vo-audio'), bar = document.getElementById('vo'), btn = document.getElementById('listen');
+  const pp = document.getElementById('vo-pp'), seek = document.getElementById('vo-seek'), t = document.getElementById('vo-t'), x = document.getElementById('vo-x');
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  let dragging = false;
+  const sync = () => { const p = !a.paused;
+    pp.querySelector('.i-pause').style.display = p ? '' : 'none'; pp.querySelector('.i-play').style.display = p ? 'none' : '';
+    pp.setAttribute('aria-label', p ? 'Pause the story' : 'Play the story'); };
+  const start = () => { bar.hidden = false; a.play().catch(() => {}); };
+  btn.addEventListener('click', () => { if (!bar.hidden && !a.paused) { a.pause(); return; } start(); });
+  pp.addEventListener('click', () => a.paused ? a.play().catch(() => {}) : a.pause());
+  x.addEventListener('click', () => { a.pause(); a.currentTime = 0; bar.hidden = true; btn.focus(); });
+  a.addEventListener('play', sync); a.addEventListener('pause', sync);
+  a.addEventListener('timeupdate', () => { if (dragging || !a.duration) return;
+    seek.value = Math.round(a.currentTime / a.duration * 1000); t.textContent = fmt(a.duration - a.currentTime); });
+  a.addEventListener('loadedmetadata', () => { t.textContent = fmt(a.duration); });
+  a.addEventListener('ended', () => { seek.value = 0; a.currentTime = 0; sync(); });
+  seek.addEventListener('input', () => { dragging = true; if (a.duration) t.textContent = fmt(a.duration * (1 - seek.value / 1000)); });
+  seek.addEventListener('change', () => { if (a.duration) a.currentTime = a.duration * seek.value / 1000; dragging = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bar.hidden) x.click(); });
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
