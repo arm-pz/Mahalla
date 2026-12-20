@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalla · Open ledger</title>
+<meta name="claude:search" content="A design direction for the Mahalla community app focused on transparent giving: care plans for bereaved families, Zakat-ul-Fitr, and a public ledger that traces every rupee from donor city to zone trust to household. White and concrete with one brass accent. Shows phone screens and the colour, type and motion system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--sel);color:var(--sel-ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font:var(--display-weight,400) clamp(44px,7vw,88px)/.98 var(--display);letter-spacing:-.02em;margin:0}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin:20px 0 0;color:var(--muted)}
+.decisions{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;max-width:44ch}
+.decisions li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.decisions svg{margin-top:4px}
+.replay{margin-top:28px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--btn-r,10px);border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.replay:active{transform:scale(.97)}
+.stage{position:relative;min-height:clamp(320px,42vw,520px);border-radius:var(--stage-r,24px);overflow:hidden;background:var(--stage)}
+.phones{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);justify-content:center;align-items:flex-start}
+.phone{width:min(360px,100%);flex:0 1 360px}
+.device{border-radius:44px;padding:10px;background:var(--device,#0d0f0e);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{display:flex;flex-direction:column;height:720px;border-radius:34px;overflow:hidden;overflow-y:auto;background:var(--screen);color:var(--screen-ink);position:relative;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.phone figcaption{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+.phone figcaption b{color:var(--ink);font-weight:600}
+h2{font:var(--display-weight,400) clamp(30px,3.6vw,46px)/1.05 var(--display);letter-spacing:-.015em;margin:0 0 10px}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;padding:64px 12px 12px;font-size:13px;line-height:1.3}
+.sw b{display:block;font-size:14px}
+.spec{font-family:var(--display);font-size:clamp(34px,4vw,56px);line-height:1;margin:0 0 8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td code{font-size:13px}
+.ship{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.ship li{background:var(--panel);border-radius:18px;padding:20px}
+.ship b{display:block;font-size:17px;margin-bottom:4px}
+.ship code{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+:root{--bg:#ffffff;--ink:#111111;--muted:#4f4f4b;--accent:#111111;--accent-ink:#ffffff;--sel:#b8892b;--sel-ink:#111;--focus:#b8892b;--display:"Hanken Grotesk",sans-serif;--display-weight:800;--body:"Hanken Grotesk",system-ui,sans-serif;--stage:#e3e1dc;--screen:#ffffff;--screen-ink:#111111;--rule:#d5d2cb;--panel:#f1efeb;--phones-bg:#e3e1dc;--stage-r:4px;--btn-r:4px}
+.m,.code,.fa{font-family:'Martian Mono',monospace}
+.flow{position:absolute;inset:0;width:100%;height:100%;padding:24px}
+.flow .fl{font:600 13px 'Hanken Grotesk',sans-serif;fill:#111}.flow .fa{font-size:11px;fill:#4f4f4b}
+.flow .lane{fill:none;stroke:#b8892b;stroke-opacity:.75;stroke-linecap:butt}.flow .out{stroke:#111;stroke-opacity:.85}.flow .node{fill:#111}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding:18px 18px 4px}.brand{margin:0;font-weight:800;font-size:20px}.small{font-size:12.5px;color:#4f4f4b;margin:0}.back{color:#111;font-weight:600;text-decoration:none}
+.plan{margin:8px 14px;padding:16px;background:#f1efeb}.pr{display:flex;justify-content:space-between}.code{margin:0;font-size:12px}.tag{margin:0;font-size:12px;font-weight:700;color:#1f6b4a}
+.plan h3{margin:8px 0 4px;font-size:21px;font-weight:800;line-height:1.1}.story{margin:0 0 12px;font-size:14px}
+.fig{margin:0;display:flex;align-items:baseline;gap:8px}.fig b{font-size:40px;font-weight:800}.fig span{font-size:13px;color:#4f4f4b}
+.meter{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 6px}.meter i{height:14px;background:#e3e1dc}.meter i.on{background:#b8892b}
+.pri{width:100%;margin-top:14px;min-height:48px;border:0;background:#111;color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:transform 160ms var(--ease-out)}.pri:active{transform:scale(.97)}
+.rows{padding:12px 18px 18px}.r{display:grid;grid-template-columns:1fr auto 80px;gap:8px;padding:9px 0;border-top:1px solid #d5d2cb;margin:0;font-size:14px;align-items:center}.r .small{text-align:right}
+.r2{margin:0;padding:9px 0;border-top:1px solid #d5d2cb;font-size:14px}
+.tot{padding:6px 18px 8px}.huge{font-size:56px;font-weight:800;line-height:1;margin:6px 0 8px;letter-spacing:-.02em}
+.bars{padding:8px 18px;display:grid;gap:8px}.b{display:grid;grid-template-columns:34px 1fr 64px;gap:8px;align-items:center;font-size:13px}.t{height:16px;background:#e3e1dc}.t i{display:block;height:100%;width:var(--w);background:#b8892b}.b .m{text-align:right;font-size:12px}
+.gpd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gpd p{margin:0;background:#f1efeb;padding:10px}.gpd b{display:block;font-size:18px;font-weight:800}.gpd span{font-size:12px;color:#4f4f4b}
+.chain{list-style:none;margin:10px 0 0;padding:0 18px}.chain li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:0 0 18px;position:relative}.chain li:not(:last-child)::before{content:'';position:absolute;left:11px;top:26px;bottom:2px;width:2px;background:#d5d2cb}
+.ck{width:24px;height:24px}.ck circle{fill:#fff;stroke:#1f6b4a;stroke-width:2}.ck path{fill:none;stroke:#1f6b4a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pend .ck circle{stroke:#b8892b;stroke-dasharray:3 3}
+.ct{margin:2px 0 2px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:8px}.ct .m{font-weight:500;font-size:12.5px}
+.tabbar{margin-top:auto;flex:none;position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #d5d2cb}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 12px;font-size:11.5px;font-weight:600;color:#6b6b66;text-decoration:none}.tabbar a.on{color:#111}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--hero-bg,var(--bg));color:var(--hero-ink,var(--ink))">
+<div class="wrap hero">
+<div>
+<h1>Open ledger</h1>
+<p class="lead">After the Janazah, the family still has rent to pay. This direction leads with the money: who gave, who carried it, who received it, all public.</p>
+<ul class="decisions"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every rupee drawn as a line from donor city to zone trust to household.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Each step names who handed it over and when, without naming the family.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Brass, the colour of coins, is the only colour; everything else is concrete and ink.</span></li></ul>
+<button class="replay" id="replay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Replay the motion</button>
+</div>
+<div class="stage" id="stage"><svg class="flow" id="f0" viewBox="0 0 600 300" role="img" aria-label="Money from five donor cities flows into the Ukkadam zone trust and on to two households">
+<text x="0" y="44" class="fl">Coimbatore</text><text x="118" y="44" class="fa" text-anchor="end">₹2,000</text><path class="lane" d="M126 40 C 230 40, 230 150, 300 150" stroke-width="9.090909090909092"/><text x="0" y="99" class="fl">London</text><text x="118" y="99" class="fa" text-anchor="end">₹1,000</text><path class="lane" d="M126 95 C 230 95, 230 150, 300 150" stroke-width="4.545454545454546"/><text x="0" y="154" class="fl">Dubai</text><text x="118" y="154" class="fa" text-anchor="end">₹1,000</text><path class="lane" d="M126 150 C 230 150, 230 150, 300 150" stroke-width="4.545454545454546"/><text x="0" y="209" class="fl">Chennai</text><text x="118" y="209" class="fa" text-anchor="end">₹1,000</text><path class="lane" d="M126 205 C 230 205, 230 150, 300 150" stroke-width="4.545454545454546"/><text x="0" y="264" class="fl">Bengaluru</text><text x="118" y="264" class="fa" text-anchor="end">₹1,000</text><path class="lane" d="M126 260 C 230 260, 230 150, 300 150" stroke-width="4.545454545454546"/>
+<rect x="300" y="110" width="12" height="80" class="node"/><text x="306" y="98" class="fl" text-anchor="middle">Zone trust</text>
+<path class="lane out" d="M312 150 C 400 150, 420 95, 488 95" stroke-width="13"/><path class="lane out" d="M312 150 C 400 150, 420 210, 488 210" stroke-width="9"/>
+<text x="496" y="92" class="fl">#CBE-06</text><text x="496" y="108" class="fa">₹3,000/mo</text><text x="496" y="207" class="fl">#ZONE-UKK</text><text x="496" y="223" class="fa">Fitr ₹2,000</text></svg></div>
+</div>
+</header>
+
+
+<section class="band" style="background:var(--phones-bg,var(--bg))">
+<div class="wrap">
+<h2>Money that shows its working</h2>
+<p class="sub">Care plans, the ledger and the trail of a single month. Big numbers are set large and exact; the motion only ever traces where money went.</p>
+<div class="phones">
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><p class="brand">Mahalla</p><p class="small">Care &amp; Fitr</p></div>
+<div class="plan"><div class="pr"><p class="code">#CBE-06</p><p class="tag">Vouched</p></div><h3>Sole breadwinner care plan</h3><p class="story">Widow and three school-age children. The sole earner has passed away.</p>
+<p class="fig"><b class="tick" data-to="3000">₹3,000</b><span>of ₹7,000 a month</span></p>
+<div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<p class="small">7 monthly slots of ₹1,000 · 3 taken · 4 open</p>
+<button class="pri" type="button">Take one slot · ₹1,000 a month</button></div>
+<div class="rows"><p class="small" style="margin:0 0 6px">Recent commitments</p><p class="r"><span>Coimbatore</span><span class="m">₹1,000</span><span class="small">2 days ago</span></p><p class="r"><span>London</span><span class="m">₹1,000</span><span class="small">4 days ago</span></p><p class="r"><span>Dubai</span><span class="m">₹1,000</span><span class="small">1 week ago</span></p></div><nav class="tabbar" aria-label="Primary"><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Janazah</span></a><a href="#" class="on" aria-current="page" onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.9l-4.2 3.9"/><path d="m2 15 6 6"/></svg><span>Care & Fitr</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Ledger</span></a></nav></div></div><figcaption><b>Care plan.</b> Monthly slots instead of a vague donate button.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><p class="brand">Ledger</p><p class="small">Public · no login</p></div>
+<div class="tot"><p class="small">Delivered to households this year</p><p class="huge tick" data-to="5300">₹5,300</p><p class="small">Every rupee below has a receipt and a name of who handed it over.</p></div>
+<div class="bars"><div class="b"><span>Sep</span><div class="t"><i style="--w:75%"></i></div><span class="m">₹1,500</span></div><div class="b"><span>Oct</span><div class="t"><i style="--w:90%"></i></div><span class="m">₹1,800</span></div><div class="b"><span>Nov</span><div class="t"><i style="--w:100%"></i></div><span class="m">₹2,000</span></div></div>
+<div class="rows"><p class="small" style="margin:0 0 6px">#ZONE-UKKADAM · goal, pledged, delivered</p><div class="gpd"><p><b>₹9,000</b><span>goal</span></p><p><b>₹6,000</b><span>pledged</span></p><p><b>₹5,300</b><span>delivered</span></p></div></div><nav class="tabbar" aria-label="Primary"><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Janazah</span></a><a href="#" class=""  onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.9l-4.2 3.9"/><path d="m2 15 6 6"/></svg><span>Care & Fitr</span></a><a href="#" class="on" aria-current="page" onclick="return false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Ledger</span></a></nav></div></div><figcaption><b>Ledger.</b> Public totals by month and by zone.</figcaption></figure>
+<figure class="phone" style="margin:0"><div class="device"><div class="screen"><div class="hd"><a href="#" onclick="return false" class="back">← #CBE-06</a><p class="small">Trail of one month</p></div>
+<ol class="chain"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><div><p class="ct">Pledged<span class="m">₹3,000</span></p><p class="small">3 donors · Coimbatore, London, Dubai</p><p class="small">1 Dec</p></div></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><div><p class="ct">Received by zone trust<span class="m">₹3,000</span></p><p class="small">Mahalla Care Trust, Ukkadam</p><p class="small">3 Dec</p></div></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><div><p class="ct">Delivered to household<span class="m">₹2,000</span></p><p class="small">Plan #CBE-06 · cash, receipt signed</p><p class="small">5 Dec</p></div></li><li class="pend"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/></svg><div><p class="ct">Remaining ₹1,000<span class="m">due 12 Dec</span></p><p class="small">Zone rep logs it with a receipt photo</p></div></li></ol>
+<div class="rows"><p class="small" style="margin:0 0 6px">Why you can trust this</p><p class="r2">Households are never named publicly; only the plan code is.</p><p class="r2">Each step is logged by a different person.</p><p class="r2">Anyone can read the ledger without an account.</p></div></div></div><figcaption><b>Trail.</b> One month's money, step by step, each step signed.</figcaption></figure>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Sample data, based on the app's demo notices and plans.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--sys-bg,var(--bg))">
+<div class="wrap">
+<h2>The system</h2>
+<p class="sub">An architect's monograph: white, concrete planes and ink, with brass marking money and nothing else.</p>
+<div class="sys">
+<div><h3 style="margin:0 0 14px;font-size:18px">Colour</h3><div class="sw"><div style="background:#ffffff;color:#111111"><b>Paper</b>#ffffff<br>ground</div><div style="background:#e3e1dc;color:#111111"><b>Concrete</b>#e3e1dc<br>planes, tracks</div><div style="background:#111111;color:#ffffff"><b>Ink</b>#111111<br>text</div><div style="background:#b8892b;color:#111111"><b>Brass</b>#b8892b<br>money only</div><div style="background:#1f6b4a;color:#ffffff"><b>Verified</b>#1f6b4a<br>completed steps</div></div></div>
+<div><h3 style="margin:0 0 14px;font-size:18px">Type</h3><p class="spec" style="font-family:'Hanken Grotesk',sans-serif;font-weight:800">₹5,300 delivered</p><p class="note">Hanken Grotesk at heavy weights for the figures people should remember.</p><p style="font:500 18px/1.4 'Martian Mono',monospace;margin:18px 0 4px">#CBE-06 · ₹1,000 · 5 Dec</p><p class="note">Martian Mono only for codes, amounts and dates, so the ledger reads like a ledger.</p></div>
+</div>
+<h3 style="margin:48px 0 14px;font-size:18px">Motion</h3>
+<div class="tbl"><table><thead><tr><th>Moment</th><th>What moves</th><th>Timing</th><th>Why</th></tr></thead><tbody><tr><td>Ledger opens</td><td>Money lines draw from each city into the trust</td><td><code>0.9s power2.out, 80ms stagger</code></td><td>Shows where money came from</td></tr><tr><td>Totals appear</td><td>Figures count up once</td><td><code>1.2s power2.out</code></td><td>Draws the eye to the real number</td></tr><tr><td>Trail step done</td><td>Check draws its stroke</td><td><code>0.4s ease-out, 120ms stagger</code></td><td>Each signature lands in order</td></tr><tr><td>Take a slot</td><td>Next meter segment fills in brass</td><td><code>0.35s power3.out</code></td><td>Your rupees visibly join</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--ship-bg,var(--bg))">
+<div class="wrap">
+<h2>What shipping it takes</h2>
+<p class="sub">Builds on the existing care plans, commitments and distribution logs.</p>
+<ul class="ship"><li><b>Flow diagram</b>Ledger hero showing city → trust → household.<br><code>ledger.tsx</code></li><li><b>Trail of a month</b>Per-plan timeline from commitments and distribution logs.<br><code>new plan-trail.tsx · api-server ledger route</code></li><li><b>Slot meter</b>Care plan progress as slots, not a percentage bar.<br><code>care.tsx</code></li></ul>
+<p class="note" style="margin-top:32px">Direction 5 of 9 for Mahalla · built with GSAP 3.12 · motion turns off when the device asks for reduced motion.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+function lanes(){$$('.flow .lane').forEach((p,i)=>{const L=p.getTotalLength();if(reduce)return;gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:.9,ease:'power2.out',delay:(p.classList.contains('out')?.6:0)+i*.08,onComplete(){p.style.strokeDasharray='none'}})})}
+function ticks(){$$('.tick').forEach(el=>{const to=+el.dataset.to;if(reduce)return;const o={v:0};gsap.to(o,{v:to,duration:1.2,ease:'power2.out',onUpdate:()=>el.textContent='₹'+Math.round(o.v).toLocaleString('en-IN')})})}
+function bars(){if(reduce)return;gsap.fromTo('.t i',{width:0},{width:(i,el)=>el.style.getPropertyValue('--w'),duration:.8,ease:'power2.out',stagger:.08})}
+function checks(){$$('.chain .ck path').forEach((p,i)=>{const L=p.getTotalLength();if(reduce)return;gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:.4,ease:'power2.out',delay:.2+i*.12})})}
+function play(){lanes();ticks();bars();checks()}
+play();$('#replay').addEventListener('click',play);
+const pb=$('.plan .pri');pb.addEventListener('click',()=>{if(pb.dataset.done)return;pb.dataset.done=1;pb.textContent='Slot taken · ₹1,000 a month';const seg=$$('.meter i:not(.on)')[0];seg.classList.add('on');if(!reduce)gsap.fromTo(seg,{scaleX:0,transformOrigin:'left'},{scaleX:1,duration:.35,ease:'power3.out'});const b=$('.fig b');const o={v:3000};gsap.to(o,{v:4000,duration:reduce?0:.5,ease:'power2.out',onUpdate:()=>b.textContent='₹'+Math.round(o.v).toLocaleString('en-IN')})});
+
+}
+</script>
+</body>
+</html>
